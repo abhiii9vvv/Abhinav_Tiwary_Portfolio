@@ -5,7 +5,7 @@ import { PageHeader } from "@/components/ui";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_URL } from "@/lib/site";
 
-const TITLE = "Abhinav Tiwary's experience | Software & Cloud Engineer";
+const TITLE = "Abhinav Tiwary's experience | Full-Stack & Cloud Engineer";
 const DESCRIPTION = "Experience of Abhinav Tiwary: Lead Full-Stack Developer (Freelance) at LifeHerba × Global Pact, TechOps Intern at Paytm, and software internships.";
 
 export const metadata: Metadata = {

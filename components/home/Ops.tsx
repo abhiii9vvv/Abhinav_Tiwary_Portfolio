@@ -1,7 +1,6 @@
 import { BrandIcon } from "@/components/BrandIcon";
 import { Container } from "@/components/ui";
 import { OpsScene } from "./OpsScene";
-import { Words } from "@/components/Kinetic";
 
 const practices = [
   {
@@ -23,15 +22,14 @@ const practices = [
 
 export function Ops() {
   return (
-    <section id="ops" className="py-24 sm:py-32">
+    <section id="ops" aria-label="Keeping it running" className="pb-24 pt-16 sm:pb-32 sm:pt-20">
       <Container className="grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
         <div>
-          <h2 data-reveal className="text-balance text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
-            <Words text="On call, in *practice*" onView />
-          </h2>
-          <p data-reveal className="mt-4 max-w-xl text-pretty text-lg leading-relaxed text-muted">
-            Shipping is half the job. The other half is keeping it up: watching the dashboards, reading the logs, and
-            fixing what breaks.
+          <h3 data-reveal className="text-balance text-2xl font-bold tracking-tight sm:text-3xl">
+            After the deploy: keep it up.
+          </h3>
+          <p data-reveal className="mt-3 max-w-xl text-pretty text-lg leading-relaxed text-muted">
+            Watching the dashboards, reading the logs, and fixing what breaks.
           </p>
 
           <ul className="mt-10 space-y-7">

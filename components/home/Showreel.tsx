@@ -267,7 +267,11 @@ export function Showreel() {
       <Container>
         <div className="flex flex-wrap items-end justify-between gap-6">
           <SectionHead
-            title="Fifteen seconds of the *job*"
+            index="01"
+            path="~/showreel"
+            layer="commit → container → cloud"
+            className="min-w-0 flex-1"
+            title="Fifteen seconds of the job"
             intro="A commit becomes a container, the containers become a stack, the stack becomes traffic, and the traffic gets watched. Built in code, frame by frame."
           />
           {!reduced && (

@@ -53,17 +53,20 @@ export function Pipeline() {
   const progress = Math.min(step, DONE - 1) / (DONE - 1);
 
   return (
-    <section id="pipeline" className="py-24 sm:py-32">
+    <section id="pipeline" className="pt-24 sm:pt-32">
       <Container>
         <SectionHead
-          title="Commit to *production*"
-          intro="The path every project of mine takes: pushed, built, tested, containerized, rolled out, and checked live. Same steps whether it's a side project or a team service."
+          index="04"
+          path="~/deploy"
+          layer="push → build → ship → watch"
+          title="Ship it, then watch it"
+          intro="Every project takes the same path to production: pushed, built, tested, containerized, rolled out, and checked live. Then the other half of the job starts."
         />
 
         <div
           ref={ref}
           data-reveal
-          className="relative mt-14 overflow-hidden rounded-[2rem] border border-line bg-surface p-5 shadow-lift sm:p-8"
+          className="journey relative mt-14 overflow-hidden rounded-[2rem] border border-line bg-surface p-5 shadow-lift sm:p-8"
         >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <p className="text-sm text-muted">

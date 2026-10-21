@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Ubuntu, Ubuntu_Mono } from "next/font/google";
+import { Inter, JetBrains_Mono } from "next/font/google";
 import { profile } from "@/content/profile";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/Reveal";
+import { SmoothScroll } from "@/components/SmoothScroll";
 import { CommandPalette } from "@/components/overlays/CommandPalette";
 import { RecruiterView } from "@/components/overlays/RecruiterView";
 import { themeBootScript } from "@/lib/theme";
@@ -12,20 +13,18 @@ import "./globals.css";
 
 const OG_TITLE = `${profile.name} | ${profile.role}`;
 const OG_DESCRIPTION =
-  "Abhinav Tiwary, software and cloud engineer in Delhi NCR. Former TechOps Intern at Paytm, working on Linux, AWS, and full-stack systems. Projects, experience, and resume.";
+  "Abhinav Tiwary, full-stack and cloud engineer in Delhi NCR. Former TechOps Intern at Paytm, working on Linux, AWS, and full-stack systems. Projects, experience, and resume.";
 
-const ubuntu = Ubuntu({
+const inter = Inter({
   subsets: ["latin"],
-  weight: ["300", "400", "500", "700"],
   style: ["normal", "italic"],
-  variable: "--font-ubuntu",
+  variable: "--font-sans",
   display: "swap",
 });
 
-const ubuntuMono = Ubuntu_Mono({
+const jetbrainsMono = JetBrains_Mono({
   subsets: ["latin"],
-  weight: ["400", "700"],
-  variable: "--font-ubuntu-mono",
+  variable: "--font-mono",
   display: "swap",
 });
 
@@ -110,7 +109,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${ubuntu.variable} ${ubuntuMono.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
@@ -121,6 +120,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <CommandPalette />
         <RecruiterView />
         <RevealObserver />
+        <SmoothScroll />
       </body>
     </html>
   );

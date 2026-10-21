@@ -6,7 +6,7 @@ import { PageHeader } from "@/components/ui";
 import { StructuredData } from "@/components/StructuredData";
 import { SITE_URL } from "@/lib/site";
 
-const TITLE = "Abhinav Tiwary's tech stack | Software & Cloud Engineer";
+const TITLE = "Abhinav Tiwary's tech stack | Full-Stack & Cloud Engineer";
 const DESCRIPTION = "The tech stack Abhinav Tiwary works with: Linux, Bash, AWS, Google Cloud, Docker, Kubernetes, PostgreSQL, Node.js, and React.";
 
 export const metadata: Metadata = {

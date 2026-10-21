@@ -5,21 +5,43 @@ export function Container({ className = "", children }: { className?: string; ch
   return <div className={`mx-auto w-full max-w-page px-4 sm:px-6 lg:px-8 ${className}`}>{children}</div>;
 }
 
+/**
+ * Section address, e.g. `02 ~/work ───── ui · api · db · cloud`. Every section
+ * reads as one stop on the same path through the stack.
+ */
+export function SectionLabel({ index, path, layer }: { index: string; path: string; layer?: string }) {
+  return (
+    <p className="mb-5 flex items-center gap-3 font-mono text-xs text-muted sm:text-[13px]">
+      <span className="text-accent-ink">{index}</span>
+      <span className="text-ink">{path}</span>
+      <span aria-hidden="true" className="h-px flex-1 bg-line" />
+      {layer && <span className="hidden sm:inline">{layer}</span>}
+    </p>
+  );
+}
+
 export function SectionHead({
   title,
   intro,
+  index,
+  path,
+  layer,
   className = "",
 }: {
   title: React.ReactNode;
   intro?: React.ReactNode;
+  index?: string;
+  path?: string;
+  layer?: string;
   className?: string;
 }) {
   return (
-    <div data-reveal className={`max-w-2xl ${className}`}>
-      <h2 className="text-balance text-4xl font-bold leading-[1.05] tracking-tight sm:text-5xl">
+    <div data-reveal className={className}>
+      {index && path && <SectionLabel index={index} path={path} layer={layer} />}
+      <h2 className="max-w-3xl text-balance text-4xl font-bold leading-[1.05] tracking-[-0.03em] sm:text-5xl">
         {typeof title === "string" ? <Words text={title} onView /> : title}
       </h2>
-      {intro && <p className="mt-4 text-pretty text-lg leading-relaxed text-muted">{intro}</p>}
+      {intro && <p className="mt-4 max-w-2xl text-pretty text-lg leading-relaxed text-muted">{intro}</p>}
     </div>
   );
 }

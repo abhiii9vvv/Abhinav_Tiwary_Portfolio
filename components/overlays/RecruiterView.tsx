@@ -126,9 +126,9 @@ export function RecruiterView() {
             </ol>
           </section>
 
-          <div className="grid gap-px bg-line sm:grid-cols-5">
+          <div className="grid gap-px bg-line lg:grid-cols-5">
             {/* Left column */}
-            <div className="space-y-6 bg-surface p-6 sm:col-span-3 sm:px-8 sm:py-7">
+            <div className="space-y-6 bg-surface p-6 sm:px-8 sm:py-7 lg:col-span-3">
               <section>
                 <h3 className="text-sm font-medium text-muted">Proof points</h3>
                 <dl className="mt-3 grid grid-cols-2 gap-x-6">
@@ -143,16 +143,17 @@ export function RecruiterView() {
 
               <section>
                 <h3 className="text-sm font-medium text-muted">Best work to look at</h3>
-                <ol className="mt-3 grid grid-cols-3 gap-3">
+                <ol className="mt-3 grid gap-2 sm:grid-cols-3 sm:gap-3">
                   {top.map((p) => (
                     <li key={p.slug}>
                       <a
                         href={p.app ?? p.live ?? p.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="group block overflow-hidden rounded-xl border border-line bg-bg transition-[transform,border-color] hover:-translate-y-0.5 hover:border-ink/25"
+                        className="group flex items-center overflow-hidden rounded-xl border border-line bg-bg transition-[transform,border-color] hover:-translate-y-0.5 hover:border-ink/25 sm:block"
                       >
-                        <span className="relative block aspect-[16/10] overflow-hidden bg-sunken">
+                        {/* Phones: thumbnail-left rows so names never truncate; sm up: three tiles. */}
+                        <span className="relative block aspect-[16/10] w-28 shrink-0 overflow-hidden bg-sunken sm:w-auto">
                           {p.screenshot && (
                             <Image
                               src={p.screenshot}
@@ -163,7 +164,7 @@ export function RecruiterView() {
                             />
                           )}
                         </span>
-                        <span className="flex items-center justify-between gap-1 px-2.5 py-2 text-sm font-medium">
+                        <span className="flex min-w-0 flex-1 items-center justify-between gap-1 px-3 py-2 text-sm font-medium sm:px-2.5">
                           <span className="truncate">{p.name}</span>
                           <ArrowRightIcon className="h-3.5 w-3.5 shrink-0 -rotate-45 text-muted transition-transform group-hover:rotate-0" />
                         </span>
@@ -175,7 +176,7 @@ export function RecruiterView() {
             </div>
 
             {/* Right column */}
-            <div className="space-y-6 bg-surface p-6 sm:col-span-2 sm:px-8 sm:py-7">
+            <div className="space-y-6 bg-surface p-6 sm:px-8 sm:py-7 lg:col-span-2">
               <section>
                 <h3 className="text-sm font-medium text-muted">Core stack</h3>
                 <ul className="mt-3 flex flex-wrap gap-1.5">

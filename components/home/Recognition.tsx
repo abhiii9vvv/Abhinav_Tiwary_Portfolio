@@ -19,9 +19,9 @@ export function Recognition() {
   return (
     <section id="recognition" className="border-t border-line bg-surface py-24 sm:py-32">
       <Container>
-        <SectionHead title="Recognition, *earned*" intro="Hackathons, workshops, and a lot of practice problems." />
+        <SectionHead index="06" path="~/recognition" title="Recognition, earned" intro="Hackathons, workshops, and a lot of practice problems." />
 
-        <div className="mt-14 grid gap-4 md:grid-cols-4">
+        <div className="journey mt-14 grid gap-4 md:grid-cols-4">
           {/* SIH: the headline achievement */}
           <article
             data-reveal
@@ -36,11 +36,12 @@ export function Recognition() {
               }}
             />
             <Image
-              src="/3d-icons/trophy.png"
+              src="/images/sih-trophy-3d.png"
               alt=""
-              width={220}
-              height={220}
-              className="trophy absolute -right-4 -top-2 w-40 rotate-6 drop-shadow-2xl sm:w-52"
+              width={1024}
+              height={1536}
+              sizes="(min-width: 768px) 16rem, 11rem"
+              className="trophy pointer-events-none absolute -right-6 top-2 w-40 sm:w-52 lg:-right-2 lg:top-5 lg:w-60"
             />
             <p className="relative text-sm text-white/80">Smart India Hackathon 2025</p>
             <p className="relative mt-2 text-6xl font-bold leading-[0.95] tracking-tight sm:text-7xl">
@@ -51,7 +52,7 @@ export function Recognition() {
                 <span style={{ "--i": 1 } as React.CSSProperties}>Runner-up.</span>
               </span>
             </p>
-            <p className="relative mt-4 max-w-sm text-pretty leading-relaxed text-white/85">
+            <p className="relative mt-4 max-w-[17rem] text-pretty leading-relaxed text-white/85 sm:max-w-sm">
               Internal round at Sharda University, with InternSetu, an internship discovery platform for Indian students.
             </p>
           </article>

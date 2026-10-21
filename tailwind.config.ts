@@ -20,8 +20,8 @@ const config: Config = {
         ok: "rgb(var(--ok) / <alpha-value>)",
       },
       fontFamily: {
-        sans: ["var(--font-ubuntu)", "Ubuntu", "system-ui", "sans-serif"],
-        mono: ["var(--font-ubuntu-mono)", "Ubuntu Mono", "ui-monospace", "monospace"],
+        sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "JetBrains Mono", "ui-monospace", "monospace"],
       },
       maxWidth: {
         page: "1280px",

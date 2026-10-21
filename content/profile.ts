@@ -9,8 +9,8 @@ export const profile = {
   linkedin: "https://linkedin.com/in/abhinavtiwary",
   github: "https://github.com/abhiii9vvv",
   resume: "https://drive.google.com/file/d/1wKZB20oAqChvdvxSN7Fcs1121IPCvrpi/view?usp=sharing",
-  role: "Software & Cloud Engineer",
-  headline: "Software and cloud engineer who builds, deploys, and supports production systems on Linux and AWS.",
+  role: "Full-Stack & Cloud Engineer",
+  headline: "Full-stack and cloud engineer who builds web apps end to end and runs them in production on Linux and AWS.",
   subheadline:
     "I build web platforms, run them on Linux and the cloud, and keep them healthy in production.",
   recent: { role: "TechOps Intern", org: "Paytm" },

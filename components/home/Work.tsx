@@ -24,16 +24,45 @@ const statusLabel: Record<NonNullable<Project["status"]>, string> = {
   Engineering: "Desktop app",
 };
 
+// Where each tool sits in the stack, so every project reads as a slice through it.
+const layerOf: Record<string, string> = {
+  React: "ui",
+  "Next.js": "ui",
+  Vite: "ui",
+  "Tailwind CSS": "ui",
+  "Framer Motion": "ui",
+  JavaScript: "ui",
+  TypeScript: "lang",
+  "Node.js": "api",
+  MongoDB: "data",
+  PostgreSQL: "data",
+  Redis: "data",
+  Cloudinary: "data",
+  Docker: "cloud",
+  AWS: "cloud",
+};
+const layerOrder = ["ui", "api", "data", "cloud", "lang"];
+
 function TechList({ tech, className = "" }: { tech: string[]; className?: string }) {
+  const groups = layerOrder
+    .map((layer) => ({ layer, items: tech.filter((t) => (layerOf[t] ?? "ui") === layer) }))
+    .filter((g) => g.items.length > 0);
   return (
-    <ul className={`flex flex-wrap gap-1.5 ${className}`}>
-      {tech.map((t) => (
-        <li key={t} className="inline-flex items-center gap-1.5 rounded-lg border border-line bg-bg px-2.5 py-1 text-xs">
-          {hasBrand(t) && <BrandIcon name={t} className="h-3.5 w-3.5" />}
-          {t}
-        </li>
+    <dl className={`divide-y divide-line overflow-hidden rounded-xl border border-line bg-bg ${className}`}>
+      {groups.map((g) => (
+        <div key={g.layer} className="grid grid-cols-[3.5rem_1fr] items-center gap-3 px-3 py-2">
+          <dt className="font-mono text-xs text-accent-ink">{g.layer}</dt>
+          <dd className="flex flex-wrap gap-x-3 gap-y-1 text-[13px]">
+            {g.items.map((t) => (
+              <span key={t} className="inline-flex items-center gap-1.5">
+                {hasBrand(t) && <BrandIcon name={t} className="h-3.5 w-3.5" />}
+                {t}
+              </span>
+            ))}
+          </dd>
+        </div>
       ))}
-    </ul>
+    </dl>
   );
 }
 
@@ -96,117 +125,102 @@ function Logo({ slug, name }: { slug: string; name: string }) {
   );
 }
 
-export function Work() {
-  // The most recent project leads as the big case study.
-  const [flagship, ...rest] = featuredProjects;
+// Faceplate readout: short state for the unit's status LEDs.
+const unitState: Record<NonNullable<Project["status"]>, { text: string; live: boolean }> = {
+  Building: { text: "live, building", live: true },
+  Internship: { text: "shipped", live: true },
+  Flagship: { text: "in development", live: false },
+  Current: { text: "live", live: true },
+  Client: { text: "in production", live: true },
+  Professional: { text: "in production", live: true },
+  Engineering: { text: "desktop", live: false },
+};
 
+/** A 1U faceplate: rails, unit number, hostname, and status LEDs. */
+function Faceplate({ project, index }: { project: Project; index: number }) {
+  const state = unitState[project.status ?? "Flagship"];
+  const host = (project.live ?? project.github ?? "").replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "");
+  return (
+    <div className="flex h-11 items-center gap-3 border-b border-black/40 bg-[#1b1a18] px-3 font-mono text-xs text-[#a49f98] sm:gap-4">
+      <span aria-hidden="true" className="h-6 w-1.5 rounded-sm bg-[#3a3633]" />
+      <span className="text-[#ff8a5c]">{String(index + 1).padStart(2, "0")}</span>
+      <span className="text-[#f3f1ee]">{project.slug.replace(/-/g, "")}</span>
+      {host && <span className="hidden truncate md:inline">{host}</span>}
+      <span className="ml-auto whitespace-nowrap">{state.text}</span>
+      <span aria-hidden="true" className="flex gap-1.5">
+        <span className={`h-2 w-2 rounded-[2px] ${state.live ? "led-blink bg-[#e95420]" : "bg-[#e95420]/40"}`} />
+        <span className={`h-2 w-2 rounded-[2px] ${state.live ? "bg-[#4ade80]" : "bg-[#4ade80]/30"}`} />
+      </span>
+      <span aria-hidden="true" className="h-6 w-1.5 rounded-sm bg-[#3a3633]" />
+    </div>
+  );
+}
+
+export function Work() {
   return (
     <section id="work" className="py-24 sm:py-32">
       <Container>
         <SectionHead
-          title="Selected *work*"
+          index="02"
+          path="~/work"
+          layer="ui · api · data · cloud"
+          title="Shipped, front to back"
           intro="The wellness platform I'm building now, a site I rebuilt end to end during my internship, a multi-tenant SaaS, and client work running in production."
         />
 
-        {/* Flagship case study */}
-        <article
-          data-reveal
-          className="group relative mt-14 overflow-hidden rounded-[2rem] border border-line bg-surface lg:grid lg:grid-cols-[0.9fr_1.1fr]"
-        >
-          <div className="relative z-10 flex flex-col p-7 sm:p-10">
-            <div className="flex items-center gap-3">
-              <Logo slug={flagship.slug} name={flagship.name} />
-              <div>
-                <h3 className="text-2xl font-bold tracking-tight sm:text-3xl">{flagship.name}</h3>
-                <p className="text-sm text-accent-ink">{statusLabel[flagship.status ?? "Flagship"]}</p>
-              </div>
-            </div>
-            <p className="mt-6 text-pretty text-lg leading-relaxed">{flagship.tagline}.</p>
-            <ul className="mt-6 space-y-2.5">
-              {flagship.highlights?.map((h, i) => (
-                <li key={h} className="stg flex gap-3 text-[15px] leading-snug text-muted" style={{ "--i": i + 2 } as React.CSSProperties}>
-                  <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-ink" />
-                  {h}
-                </li>
-              ))}
-            </ul>
-            <TechList tech={flagship.tech} className="mt-7" />
-            <div className="mt-8 lg:mt-auto lg:pt-8">
-              <ProjectLinks project={flagship} />
-            </div>
-          </div>
-          <div className="relative min-h-[260px] overflow-hidden bg-accent/90 p-6 sm:p-10 lg:p-12">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 opacity-25"
-              style={{
-                backgroundImage: "radial-gradient(rgb(255 255 255 / 0.5) 1px, transparent 1px)",
-                backgroundSize: "18px 18px",
-              }}
-            />
-            <BrowserFrame
-              src={flagship.screenshot!}
-              alt={`${flagship.name} landing page`}
-              url={flagship.live}
-              className="par relative transition-transform duration-700 ease-out lg:absolute lg:left-12 lg:top-16 lg:w-[140%] lg:group-hover:-translate-x-6 lg:group-hover:-translate-y-2"
-              sizes="(min-width: 1024px) 60vw, 100vw"
-            />
-            {/* A cursor walks the page and clicks, like a product demo. */}
-            <div aria-hidden="true" className="cursor-walk h-full w-full">
-              <span className="cursor-ring absolute -left-5 -top-5 h-10 w-10 rounded-full border-2 border-white" />
-              <svg viewBox="0 0 24 24" className="relative h-7 w-7 drop-shadow-md">
-                <path d="M4 2.5 20 11l-7 2-3.5 7.5Z" fill="#181614" stroke="#fff" strokeWidth="1.6" strokeLinejoin="round" />
-              </svg>
-              <span className="cursor-tag absolute left-6 top-7 whitespace-nowrap rounded-md bg-ink px-2 py-1 font-mono text-xs text-bg">
-                click
-              </span>
-            </div>
-          </div>
-        </article>
-
-        {/* Other featured work: 2-col grid */}
-        <div className="mt-6 grid gap-6 md:grid-cols-2">
-          {rest.map((p, i) => {
-            // An odd card out spans both columns as a side-by-side layout, so the grid never ends with a gap.
-            const wide = rest.length % 2 === 1 && i === rest.length - 1;
-            return (
-            <article
+        {/* The rack: on desktop each unit sticks a faceplate lower than the last, so they stack up as you scroll. */}
+        <ol className="mt-14 space-y-6 lg:space-y-0">
+          {featuredProjects.map((p, i) => (
+            <li
               key={p.slug}
-              data-reveal
-              style={{ "--reveal-delay": `${(i % 2) * 90}ms` } as React.CSSProperties}
-              className={`group flex flex-col overflow-hidden rounded-[2rem] border border-line bg-surface ${
-                wide ? "md:col-span-2 md:grid md:grid-cols-2" : ""
-              }`}
+              id={`project-${p.slug}`}
+              className="journey lg:sticky lg:pb-8"
+              style={{ top: `calc(5rem + ${i * 2.75}rem)` }}
             >
-              <div
-                className={`relative overflow-hidden bg-sunken px-6 pt-6 sm:px-8 sm:pt-8 ${wide ? "md:order-2 md:flex md:items-end" : ""}`}
+              <article
+                className="group overflow-hidden rounded-2xl border border-line bg-surface shadow-lift"
               >
-                <BrowserFrame
-                  src={p.screenshot!}
-                  alt={`${p.name} screenshot`}
-                  url={p.live ?? p.github}
-                  className="par w-full translate-y-3 rounded-b-none border-b-0 transition-transform duration-500 ease-out group-hover:translate-y-0"
-                  sizes="(min-width: 768px) 45vw, 100vw"
-                />
-              </div>
-              <div className="flex flex-1 flex-col p-6 sm:p-8">
-                <div className="flex items-center gap-3">
-                  <Logo slug={p.slug} name={p.name} />
-                  <div>
-                    <h3 className="text-xl font-bold tracking-tight">{p.name}</h3>
-                    {p.status && <p className="text-sm text-muted">{statusLabel[p.status]}</p>}
+                <Faceplate project={p} index={i} />
+                <div className="grid lg:h-[min(33rem,calc(100dvh-18rem))] lg:grid-cols-[1.2fr_1fr]">
+                  <div className="relative overflow-hidden bg-sunken px-5 pt-5 sm:px-8 sm:pt-8">
+                    <BrowserFrame
+                      src={p.screenshot!}
+                      alt={`${p.name} screenshot`}
+                      url={p.live ?? p.github}
+                      priority={i === 0}
+                      className="w-full rounded-b-none border-b-0 transition-transform duration-700 ease-out lg:group-hover:-translate-y-3"
+                      sizes="(min-width: 1024px) 55vw, 100vw"
+                    />
+                  </div>
+                  <div className="flex min-h-0 flex-col p-6 sm:p-8">
+                    <div className="flex items-center gap-3">
+                      <Logo slug={p.slug} name={p.name} />
+                      <div>
+                        <h3 className="text-2xl font-bold tracking-tight">{p.name}</h3>
+                        {p.status && <p className="text-sm text-accent-ink">{statusLabel[p.status]}</p>}
+                      </div>
+                    </div>
+                    <p className="mt-4 line-clamp-3 text-pretty leading-relaxed text-muted">{p.tagline}.</p>
+                    {p.highlights && (
+                      <ul className="mt-4 space-y-2 lg:hidden [@media(min-width:1280px)_and_(min-height:960px)]:block">
+                        {p.highlights.slice(0, 2).map((h) => (
+                          <li key={h} className="flex gap-2.5 text-sm leading-snug text-muted">
+                            <CheckIcon className="mt-0.5 h-4 w-4 shrink-0 text-accent-ink" />
+                            {h}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                    <TechList tech={p.tech} className="mt-5" />
+                    <div className="mt-6 lg:mt-auto lg:pt-6">
+                      <ProjectLinks project={p} />
+                    </div>
                   </div>
                 </div>
-                <p className="mt-4 text-pretty leading-relaxed text-muted">{p.tagline}.</p>
-                <TechList tech={p.tech} className="mt-5" />
-                <div className="mt-6 pt-1 md:mt-auto md:pt-6">
-                  <ProjectLinks project={p} />
-                </div>
-              </div>
-            </article>
-            );
-          })}
-        </div>
+              </article>
+            </li>
+          ))}
+        </ol>
 
         {/* Smaller builds */}
         <div className="mt-20">

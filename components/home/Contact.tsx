@@ -9,35 +9,31 @@ export function Contact() {
     <section id="contact" className="pb-10 pt-4">
       <Container>
         <div data-reveal className="relative overflow-hidden rounded-[2.5rem] bg-ink px-6 py-16 text-bg sm:px-12 sm:py-24">
+          {/* The same orange rim light as the hero rack, so the page ends where it started. */}
           <div
             aria-hidden="true"
-            className="contact-orb absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full bg-accent opacity-90 blur-[2px]"
-          />
-          <div
-            aria-hidden="true"
-            className="contact-orb absolute -right-32 -top-32 h-[28rem] w-[28rem] rounded-full opacity-40"
-            style={{
-              backgroundImage:
-                "repeating-radial-gradient(circle at center, rgb(255 255 255 / 0.35) 0 1px, transparent 1px 22px)",
-            }}
+            className="absolute -bottom-1/2 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-accent opacity-50 blur-[120px]"
           />
 
           <div className="relative max-w-3xl">
-            <h2 className="text-6xl font-bold leading-[0.95] tracking-tight sm:text-8xl">
+            {/* Connection prompt: types itself, then the headline lands. */}
+            <p aria-hidden="true" className="font-mono text-sm text-bg/60 sm:text-base">
+              <span className="text-accent">$ </span>
+              <span className="ssh-type inline-block overflow-hidden whitespace-nowrap align-bottom">ssh abhinav@delhi-ncr</span>
+              <span className="ssh-ok block text-accent">connected. say hello.</span>
+            </p>
+            <h2 className="mt-6 text-6xl font-bold leading-[0.95] tracking-[-0.04em] sm:text-8xl">
               <span className="slam">
-                <span style={{ "--i": 0 } as React.CSSProperties}>Let&apos;s build</span>
+                <span style={{ "--i": 8 } as React.CSSProperties}>Let&apos;s build</span>
               </span>
               <span className="slam">
-                <span style={{ "--i": 1 } as React.CSSProperties}>
+                <span style={{ "--i": 9 } as React.CSSProperties}>
                   something<span className="text-accent">.</span>
                 </span>
               </span>
-              <span className="slam mt-2 text-5xl font-medium italic leading-tight text-accent sm:text-6xl">
-                <span style={{ "--i": 2 } as React.CSSProperties}>together?</span>
-              </span>
             </h2>
             <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-bg/70">
-              Hiring for a cloud, Linux, support, or full-stack role, or have a product that needs building? Email is
+              Hiring for a full-stack, cloud, or Linux role, or have a product that needs building? Email is
               the fastest way to reach me.
             </p>
 
