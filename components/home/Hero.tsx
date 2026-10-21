@@ -64,7 +64,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div className="min-w-0 animate-rise lg:h-[min(calc(100dvh-12rem),720px)]" style={{ animationDelay: "200ms" }}>
+        <div className="min-w-0 animate-rise lg:h-[clamp(540px,calc(100dvh-10rem),720px)]" style={{ animationDelay: "200ms" }}>
           <Rack projects={projects} />
         </div>
       </Container>

@@ -67,13 +67,13 @@ export function Rack({ projects }: { projects: RackProject[] }) {
   const p = projects[active];
 
   return (
-    <div className="relative flex h-full flex-col">
-      <div aria-hidden="true" className="relative h-[380px] sm:h-[460px] lg:-ml-20 lg:h-auto lg:flex-1">
+    <div className="relative flex h-full min-h-0 flex-col">
+      <div aria-hidden="true" className="relative h-[380px] sm:h-[460px] lg:-ml-20 lg:h-auto lg:min-h-0 lg:flex-1">
         <RackScene units={units} active={active} reduced={reduced} onHover={onHover} onSelect={onSelect} />
       </div>
 
       {/* Readout for the pulled unit, plus keyboard and touch controls for the rack. */}
-      <div className="relative -mt-6 border-t border-line pt-4 lg:mt-0">
+      <div className="relative -mt-6 shrink-0 border-t border-line pt-4 lg:mt-0">
         <div className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-1 [scrollbar-width:none]" role="group" aria-label="Projects in the rack">
           {projects.map((proj, i) => (
             <button
