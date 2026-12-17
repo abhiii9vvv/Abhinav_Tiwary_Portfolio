@@ -8,14 +8,12 @@ import { featuredProjects } from "@/content/projects";
 import { GithubIcon, LinkedinIcon } from "@/components/icons/social";
 import {
   ArrowRightIcon,
-  BriefcaseIcon,
   CopyIcon,
-  FileIcon,
   HashIcon,
   MoonIcon,
   SearchIcon,
 } from "@/components/icons/ui";
-import { OPEN_PALETTE, openRecruiter, toggleTheme } from "@/lib/theme";
+import { OPEN_PALETTE, toggleTheme } from "@/lib/theme";
 
 type Command = {
   id: string;
@@ -82,14 +80,6 @@ export function CommandPalette() {
         run: external(p.live ?? p.github ?? profile.github),
       })),
       {
-        id: "recruiter",
-        group: "Actions",
-        label: "Open recruiter view",
-        hint: "30-second summary",
-        icon: BriefcaseIcon,
-        run: () => openRecruiter(),
-      },
-      {
         id: "copy",
         group: "Actions",
         label: "Copy email address",
@@ -102,7 +92,6 @@ export function CommandPalette() {
           );
         },
       },
-      { id: "resume", group: "Actions", label: "Open resume (PDF)", icon: FileIcon, run: external(profile.resume) },
       { id: "theme", group: "Actions", label: "Toggle light / dark theme", icon: MoonIcon, run: () => toggleTheme() },
       { id: "github", group: "Elsewhere", label: "GitHub", hint: "@abhiii9vvv", icon: GithubIcon, run: external(profile.github) },
       { id: "linkedin", group: "Elsewhere", label: "LinkedIn", hint: "in/abhinavtiwary", icon: LinkedinIcon, run: external(profile.linkedin) },
@@ -177,7 +166,7 @@ export function CommandPalette() {
           <ul ref={listRef} id="palette-list" role="listbox" className="max-h-[min(420px,60vh)] overflow-y-auto p-2">
             {results.length === 0 && (
               <li className="px-3 py-10 text-center text-sm text-muted">
-                Nothing matches &ldquo;{query}&rdquo;. Try &ldquo;resume&rdquo; or &ldquo;CampusSetu&rdquo;.
+                Nothing matches &ldquo;{query}&rdquo;. Try &ldquo;email&rdquo; or &ldquo;CampusSetu&rdquo;.
               </li>
             )}
             {results.map((c, i) => {

@@ -1,76 +1,59 @@
+import Image from "next/image";
 import { profile } from "@/content/profile";
 import { CopyEmail } from "@/components/CopyEmail";
-import { Container } from "@/components/ui";
-import { GithubIcon, LinkedinIcon } from "@/components/icons/social";
-import { ArrowRightIcon, FileIcon } from "@/components/icons/ui";
+
+const external = { target: "_blank", rel: "noopener noreferrer" };
 
 export function Contact() {
   return (
-    <section id="contact" className="pb-10 pt-4">
-      <Container>
-        <div data-reveal className="relative overflow-hidden rounded-[2.5rem] bg-ink px-6 py-16 text-bg sm:px-12 sm:py-24">
-          {/* The same orange rim light as the hero rack, so the page ends where it started. */}
-          <div
-            aria-hidden="true"
-            className="absolute -bottom-1/2 left-1/2 h-[36rem] w-[60rem] -translate-x-1/2 rounded-full bg-accent opacity-50 blur-[120px]"
+    <section id="contact" className="relative flex flex-col overflow-hidden bg-dusk text-on-stage lg:min-h-[48rem] lg:justify-center">
+      {/* One wide photograph. Its dark left side is where the text sits. */}
+      <div className="relative order-last aspect-[4/5] sm:aspect-[3/2] lg:absolute lg:inset-0 lg:aspect-auto">
+        <Image
+          src={profile.windowPhoto}
+          alt={`${profile.name} seen from behind, looking out of a window at dusk`}
+          fill
+          sizes="(min-width: 640px) 100vw, 190vw"
+          className="object-cover object-right lg:object-[100%_12%]"
+        />
+        <div aria-hidden="true" className="absolute inset-x-0 top-0 h-1/4 bg-gradient-to-b from-dusk to-transparent lg:hidden" />
+      </div>
+
+      <div className="relative px-4 pb-10 pt-20 sm:px-8 lg:max-w-[62vw] lg:px-12 lg:py-28">
+        <h2 data-reveal className="wide text-4xl sm:text-5xl lg:text-6xl">
+          Get in touch
+        </h2>
+        <p data-reveal className="mt-6 max-w-xl text-pretty text-lg lg:max-w-[min(36rem,44vw)] leading-relaxed text-on-stage/85 sm:text-xl">
+          Questions about a project, an idea to build together, or just a hello. Email is the fastest way to reach me.
+        </p>
+
+        <div data-reveal className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-6">
+          <a
+            href={`mailto:${profile.email}`}
+            className="text-[clamp(1.35rem,3.1vw,3.25rem)] font-semibold tracking-tight text-accent"
+          >
+            <span className="link">{profile.email}</span>
+          </a>
+          <CopyEmail
+            email={profile.email}
+            className="inline-flex items-center gap-2 bg-on-stage px-5 py-3 font-semibold text-stage transition-colors hover:bg-accent hover:text-[#0f1c42] active:translate-y-px"
           />
-
-          <div className="relative max-w-3xl">
-            {/* Connection prompt: types itself, then the headline lands. */}
-            <p aria-hidden="true" className="font-mono text-sm text-bg/60 sm:text-base">
-              <span className="text-accent">$ </span>
-              <span className="ssh-type inline-block overflow-hidden whitespace-nowrap align-bottom">ssh abhinav@delhi-ncr</span>
-              <span className="ssh-ok block text-accent">connected. say hello.</span>
-            </p>
-            <h2 className="mt-6 text-6xl font-bold leading-[0.95] tracking-[-0.04em] sm:text-8xl">
-              <span className="slam">
-                <span style={{ "--i": 8 } as React.CSSProperties}>Let&apos;s build</span>
-              </span>
-              <span className="slam">
-                <span style={{ "--i": 9 } as React.CSSProperties}>
-                  something<span className="text-accent">.</span>
-                </span>
-              </span>
-            </h2>
-            <p className="mt-6 max-w-xl text-pretty text-lg leading-relaxed text-bg/70">
-              Hiring for a full-stack, cloud, or Linux role, or have a product that needs building? Email is
-              the fastest way to reach me.
-            </p>
-
-            <div className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center">
-              <a
-                href={`mailto:${profile.email}`}
-                className="group inline-flex items-center justify-between gap-4 rounded-2xl bg-bg px-5 py-4 text-ink transition-transform hover:-translate-y-0.5 sm:justify-start"
-              >
-                <span className="text-base font-medium sm:text-lg">{profile.email}</span>
-                <ArrowRightIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
-              </a>
-              <CopyEmail
-                email={profile.email}
-                className="inline-flex items-center justify-center gap-2 rounded-2xl border border-bg/20 px-5 py-4 text-bg/80 transition-colors hover:border-bg/50 hover:text-bg"
-              />
-            </div>
-
-            <ul className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-bg/70">
-              <li>
-                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-bg">
-                  <LinkedinIcon className="h-5 w-5" /> LinkedIn
-                </a>
-              </li>
-              <li>
-                <a href={profile.github} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-bg">
-                  <GithubIcon className="h-5 w-5" /> GitHub
-                </a>
-              </li>
-              <li>
-                <a href={profile.resume} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 hover:text-bg">
-                  <FileIcon className="h-5 w-5" /> Resume (PDF)
-                </a>
-              </li>
-            </ul>
-          </div>
         </div>
-      </Container>
+
+        <ul data-reveal className="mt-12 flex flex-wrap gap-x-10 gap-y-4 text-lg font-semibold">
+          <li>
+            <a href={profile.linkedin} {...external} className="link">
+              LinkedIn
+            </a>
+          </li>
+          <li>
+            <a href={profile.github} {...external} className="link">
+              GitHub
+            </a>
+          </li>
+        </ul>
+      </div>
+
     </section>
   );
 }

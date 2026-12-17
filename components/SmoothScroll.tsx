@@ -4,7 +4,7 @@ import { useEffect } from "react";
 import Lenis from "lenis";
 
 /**
- * Inertial page scroll, so the 3D hero and the section depth transitions move
+ * Inertial page scroll, so scroll-linked sections move
  * as one continuous camera move instead of in wheel-notch jumps. Off for
  * reduced-motion visitors, and touch keeps the native feel.
  */

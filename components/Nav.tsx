@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { MoonIcon, SearchIcon, SunIcon } from "@/components/icons/ui";
 import { navLinks } from "@/lib/nav";
 import { LogoMark } from "@/components/Logo";
-import { currentTheme, openPalette, openRecruiter, toggleTheme, type Theme } from "@/lib/theme";
+import { currentTheme, openPalette, toggleTheme, type Theme } from "@/lib/theme";
 
 export function Nav() {
   const pathname = usePathname();
@@ -22,14 +22,14 @@ export function Nav() {
   }, []);
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line/70 bg-bg/80 backdrop-blur-xl supports-[backdrop-filter]:bg-bg/65">
+    <header className="no-print sticky top-0 z-40 bg-bg">
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:rounded-lg focus:bg-surface focus:px-3 focus:py-2 focus:text-sm"
       >
         Skip to content
       </a>
-      <nav className="mx-auto flex h-16 max-w-page items-center gap-4 px-4 sm:px-6 lg:px-8" aria-label="Primary">
+      <nav className="mx-auto flex h-16 max-w-page items-center gap-4 px-4 sm:px-8 lg:px-12" aria-label="Primary">
         <Link href="/" className="group flex items-center gap-2.5" aria-label="Abhinav Tiwary, home">
           <LogoMark className="h-9 w-9 transition-transform duration-300 group-hover:-rotate-6" />
           <span className="hidden font-medium tracking-tight sm:block">Abhinav Tiwary</span>
@@ -69,21 +69,19 @@ export function Nav() {
           >
             {theme === "dark" ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
           </button>
-          <button
-            type="button"
-            onClick={openRecruiter}
-            className="flex h-9 items-center gap-2 whitespace-nowrap rounded-lg bg-accent px-3.5 text-sm font-medium text-on-accent transition-transform hover:-translate-y-px active:translate-y-0"
+          <Link
+            href="/contact"
+            className="flex h-9 items-center whitespace-nowrap bg-accent px-4 text-sm font-semibold text-on-accent transition-colors hover:bg-ink hover:text-bg active:translate-y-px"
           >
-            <span className="hidden sm:inline">Recruiter view</span>
-            <span className="sm:hidden">Hiring?</span>
-          </button>
+            Contact
+          </Link>
         </div>
       </nav>
 
       {/* Phones and tablets: page links stay visible in a scrollable row. */}
       <nav aria-label="Pages" className="border-t border-line/70 lg:hidden">
-        <ul className="mx-auto flex max-w-page gap-1 overflow-x-auto px-3 py-1.5 [scrollbar-width:none] sm:px-5 [&::-webkit-scrollbar]:hidden">
-          {[{ href: "/", label: "Home" }, ...navLinks, { href: "/contact", label: "Contact" }].map((l) => (
+        <ul className="mx-auto flex max-w-page gap-1 overflow-x-auto px-3 py-1.5 [scrollbar-width:none] sm:px-7 [&::-webkit-scrollbar]:hidden">
+          {[{ href: "/", label: "Home" }, ...navLinks].map((l) => (
             <li key={l.href} className="shrink-0">
               <Link
                 href={l.href}

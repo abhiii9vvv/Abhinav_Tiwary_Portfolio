@@ -42,7 +42,7 @@ export const certifications = [
 export const education = {
   institution: "Sharda University",
   degree: "Bachelor of Technology, Computer Science Engineering",
-  period: "2023–2027",
+  period: "2023-2027",
   location: "Greater Noida, India",
 };
 

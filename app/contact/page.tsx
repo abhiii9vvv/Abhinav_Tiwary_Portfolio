@@ -5,7 +5,7 @@ import { StructuredData } from "@/components/StructuredData";
 import { SITE_URL } from "@/lib/site";
 
 const TITLE = "Contact Abhinav Tiwary | Full-Stack & Cloud Engineer";
-const DESCRIPTION = "Contact Abhinav Tiwary about cloud engineer, Linux, L1/L2 support, and full-stack roles in Delhi NCR.";
+const DESCRIPTION = "Contact Abhinav Tiwary, full-stack and cloud engineer in Delhi NCR, by email, LinkedIn or GitHub.";
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },

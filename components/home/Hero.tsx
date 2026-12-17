@@ -1,73 +1,75 @@
+import Image from "next/image";
 import Link from "next/link";
 import { profile } from "@/content/profile";
-import { featuredProjects } from "@/content/projects";
-import { Container } from "@/components/ui";
-import { ArrowRightIcon, FileIcon } from "@/components/icons/ui";
-import { Words } from "@/components/Kinetic";
-import { Rack } from "@/components/home/rack/Rack";
+import { ArrowRightIcon } from "@/components/icons/ui";
 
+function Letters({ text, from }: { text: string; from: number }) {
+  return (
+    <span aria-hidden="true" className="inline-block overflow-hidden pb-[0.02em]">
+      {text.split("").map((c, i) => (
+        <span key={i} className="hero-letter" style={{ "--i": from + i } as React.CSSProperties}>
+          {c}
+        </span>
+      ))}
+    </span>
+  );
+}
+
+/**
+ * A poster in three layers: backdrop, name, cut-out portrait. The name is set
+ * behind the head, so the photograph and the type share one space.
+ */
 export function Hero() {
-  const projects = featuredProjects.map(({ slug, name, tagline, tech, live }) => ({ slug, name, tagline, tech, live }));
+  const last = profile.name.replace(`${profile.firstName} `, "");
 
   return (
-    <section id="top" className="relative flex overflow-hidden lg:flex-1">
-      {/* Warm glow behind the rack, the only light source on the page. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-40 top-1/2 h-[70vh] w-[70vh] -translate-y-1/2 rounded-full bg-accent/20 blur-[120px]"
-      />
-      <Container className="relative grid items-center gap-6 pb-12 pt-10 sm:pt-14 lg:grid-cols-[1fr_1.05fr] lg:gap-12 lg:pb-8 lg:pt-6">
-        <div className="lg:pb-6">
-          <h1>
-            <span
-              className="block animate-rise font-mono text-sm text-muted sm:text-base"
-              style={{ animationDelay: "40ms" }}
-            >
-              {profile.name}, {profile.role}
-            </span>
-            <span className="mt-5 block text-balance text-[2.75rem] font-bold leading-[1.02] tracking-[-0.04em] sm:text-6xl lg:text-[clamp(2.75rem,4.5vw,4.25rem)]">
-              <Words text="I build full-stack apps and" from={0} />{" "}
-              <span className="text-accent-ink">
-                <Words text="keep them running." from={5} />
-              </span>
-            </span>
-          </h1>
+    <section
+      id="top"
+      className="stage relative flex flex-col overflow-hidden text-on-stage lg:block lg:h-[calc(100dvh-4rem)] lg:max-h-[1000px] lg:min-h-[560px]"
+    >
+      <h1
+        aria-label={profile.name}
+        className="poster flex flex-col px-4 pt-6 whitespace-nowrap text-[28.5vw] uppercase text-accent sm:px-8 lg:absolute lg:inset-x-0 lg:top-[8%] lg:flex-row lg:justify-between lg:px-[2.2vw] lg:pt-0 lg:text-[min(13.9vw,36dvh)]"
+      >
+        <span className="hero-first block">
+          <Letters text={profile.firstName} from={0} />
+        </span>
+        <span className="hero-last block">
+          <Letters text={last} from={7} />
+        </span>
+      </h1>
 
-          <p
-            className="mt-6 max-w-lg animate-rise text-pretty text-lg leading-relaxed text-muted sm:text-xl"
-            style={{ animationDelay: "160ms" }}
-          >
-            React and Node.js on the front, AWS and Linux underneath. Most recently a {profile.recent.role} at{" "}
-            {profile.recent.org}.
-          </p>
-
-          <div
-            className="mt-8 grid animate-rise grid-cols-2 gap-3 sm:flex sm:flex-wrap sm:items-center"
-            style={{ animationDelay: "240ms" }}
-          >
-            <Link
-              href="/work"
-              className="group inline-flex items-center justify-center gap-2 rounded-xl bg-ink px-5 py-3.5 font-medium text-bg transition-transform hover:-translate-y-0.5 active:translate-y-0"
-            >
-              See my work
-              <ArrowRightIcon className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-            </Link>
-            <a
-              href={profile.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-xl border border-line bg-surface px-5 py-3.5 font-medium transition-colors hover:border-ink/30"
-            >
-              <FileIcon className="h-4 w-4 text-muted" />
-              Resume
-            </a>
-          </div>
+      <div className="hero-hold pointer-events-none relative -mt-[7vw] lg:absolute lg:inset-x-0 lg:bottom-0 lg:top-[3%] lg:mt-0">
+        <div className="hero-portrait relative mx-auto aspect-[10/9] w-[86%] sm:w-[70%] lg:aspect-[750/961] lg:absolute lg:bottom-0 lg:left-1/2 lg:h-full lg:w-auto lg:-translate-x-[53%]">
+          <Image
+            src={profile.heroPortrait}
+            alt={`${profile.name} in a black leather jacket and glasses, looking to the left`}
+            fill
+            priority
+            sizes="(min-width: 1024px) 45vw, 86vw"
+            className="object-cover object-top"
+          />
         </div>
+      </div>
 
-        <div className="min-w-0 animate-rise lg:h-[clamp(540px,calc(100dvh-10rem),720px)]" style={{ animationDelay: "200ms" }}>
-          <Rack projects={projects} />
-        </div>
-      </Container>
+      <div className="relative bg-stage px-4 pb-7 pt-5 sm:px-8 lg:absolute lg:bottom-[7%] lg:left-0 lg:w-[27vw] lg:max-w-[26rem] lg:bg-transparent lg:p-0 lg:pl-[2.2vw]">
+        <p className="animate-rise text-2xl font-semibold leading-tight tracking-tight [animation-delay:600ms] xl:text-[1.75rem]">
+          {profile.role}
+        </p>
+        <p className="mt-3 animate-rise text-pretty text-base leading-relaxed text-on-stage/80 [animation-delay:680ms] xl:text-lg">
+          I build web products, then run them on Linux and AWS. Right now I lead development at LifeHerba.
+        </p>
+      </div>
+
+      <div className="relative flex gap-6 bg-stage px-4 pb-12 sm:px-8 lg:absolute lg:bottom-[7%] lg:right-0 lg:flex-col lg:items-end lg:gap-5 lg:bg-transparent lg:p-0 lg:pr-[2.2vw]">
+        <Link
+          href="/work"
+          className="group inline-flex animate-rise items-center gap-3 bg-accent px-6 py-4 font-semibold text-[#0f1c42] transition-colors [animation-delay:760ms] hover:bg-on-stage active:translate-y-px"
+        >
+          See my work
+          <ArrowRightIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
+        </Link>
+      </div>
     </section>
   );
 }

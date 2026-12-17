@@ -9,6 +9,9 @@ export type Project = {
   app?: string;
   github?: string;
   screenshot?: string;
+  mobileScreenshot?: string;
+  /** One or two plain sentences for the work section. */
+  summary?: string;
   tier: "featured" | "strong" | "more";
   note?: string;
   highlights?: string[];
@@ -25,7 +28,9 @@ export const featuredProjects: Project[] = [
     tech: ["React", "Vite", "Tailwind CSS", "TypeScript"],
     live: "https://lifeherbagroup.com/",
     app: "https://app.lifeherbagroup.com/",
-    screenshot: "/screenshots/lifeherba.png",
+    screenshot: "/screenshots/lifeherba.webp",
+    mobileScreenshot: "/screenshots/lifeherba-mobile.webp",
+    summary: "Consultations, wellness centres, therapies and a pharmacy on one platform. I lead development, from the API to the app.",
     highlights: [
       "One promise up top, with the real app shown in a phone frame instead of described in paragraphs",
       "Care organised by system of medicine, so people browse the way they already think about treatment",
@@ -43,7 +48,9 @@ export const featuredProjects: Project[] = [
       "Rebuilt skycodehub.com end to end: information architecture, visual design, and the responsive front end.",
     tech: ["React", "Vite", "Tailwind CSS"],
     live: "https://skycodehub.com/",
-    screenshot: "/screenshots/skycodehub.png",
+    screenshot: "/screenshots/skycodehub.webp",
+    mobileScreenshot: "/screenshots/skycodehub-mobile.webp",
+    summary: "The marketing site for a coding practice platform, rebuilt end to end during my internship.",
     highlights: [
       "Hero pairs a three-beat value prop with a product preview, so colleges see the dashboard before they book a demo",
       "Page runs audience, proof, then one sales call to action, instead of a feature dump",
@@ -59,7 +66,9 @@ export const featuredProjects: Project[] = [
       "Client project including a custom CMS, lead capture, authentication, media management, and SEO infrastructure, in production.",
     tech: ["Next.js", "TypeScript", "MongoDB", "Cloudinary", "Framer Motion"],
     live: "https://www.arthasocial.in/",
-    screenshot: "/screenshots/arthasocial.png",
+    screenshot: "/screenshots/arthasocial.webp",
+    mobileScreenshot: "/screenshots/arthasocial-mobile.webp",
+    summary: "An agency site with a custom CMS the team edits without calling a developer.",
     highlights: ["Custom CMS the agency edits without a developer", "Lead capture, auth, and media management", "SEO infrastructure, live in production"],
     tier: "featured",
     status: "Client",
@@ -72,7 +81,9 @@ export const featuredProjects: Project[] = [
       "Technology and digital platform contribution supporting data-driven campaign operations and workflows.",
     tech: ["JavaScript", "Next.js", "Tailwind CSS"],
     live: "https://www.thearambha.in/",
-    screenshot: "/screenshots/thearambha.png",
+    screenshot: "/screenshots/thearambha.webp",
+    mobileScreenshot: "/screenshots/thearambha-mobile.webp",
+    summary: "Digital platform work for campaign operations, in production.",
     highlights: ["Digital platform for campaign operations", "Data-driven workflows for the team on the ground"],
     tier: "featured",
     note: "Technology contribution, not campaign strategy",
@@ -86,7 +97,9 @@ export const featuredProjects: Project[] = [
       "Campus management platform covering academics, notices, attendance, exams, and analytics, with role-based access for students, faculty, and admins, multi-tenant architecture, and AI-powered workflows.",
     tech: ["React", "Next.js", "Node.js", "TypeScript", "Docker", "AWS"],
     live: "https://campussetu.in/",
-    screenshot: "/screenshots/campussetu.png",
+    screenshot: "/screenshots/campussetu.webp",
+    mobileScreenshot: "/screenshots/campussetu-mobile.webp",
+    summary: "Multi-tenant SaaS for attendance, exams and results, with separate access for students, faculty and admins.",
     highlights: ["Multi-tenant architecture with tenant isolation", "Role-based access for students, faculty, and admins", "Real-time collaboration over WebSockets"],
     tier: "featured",
     note: "Flagship project",

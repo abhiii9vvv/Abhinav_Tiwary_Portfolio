@@ -26,12 +26,7 @@ export const themeBootScript = `try{var t=localStorage.getItem("${KEY}");if(t===
 // Overlays open through window events so any button, server-rendered or not,
 // can trigger them without a shared React context.
 export const OPEN_PALETTE = "open-palette";
-export const OPEN_RECRUITER = "open-recruiter";
 
 export function openPalette() {
   window.dispatchEvent(new Event(OPEN_PALETTE));
-}
-
-export function openRecruiter() {
-  window.dispatchEvent(new Event(OPEN_RECRUITER));
 }

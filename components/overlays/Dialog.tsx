@@ -41,6 +41,8 @@ export function Dialog({
     <dialog
       ref={ref}
       aria-label={label}
+      // Lenis would otherwise swallow wheel events and scroll the page behind the modal.
+      data-lenis-prevent
       onClose={onClose}
       onCancel={(e) => {
         e.preventDefault();

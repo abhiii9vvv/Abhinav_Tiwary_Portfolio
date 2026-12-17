@@ -1,37 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, JetBrains_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { profile } from "@/content/profile";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/Reveal";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { CommandPalette } from "@/components/overlays/CommandPalette";
-import { RecruiterView } from "@/components/overlays/RecruiterView";
 import { themeBootScript } from "@/lib/theme";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const OG_TITLE = `${profile.name} | ${profile.role}`;
 const OG_DESCRIPTION =
-  "Abhinav Tiwary, full-stack and cloud engineer in Delhi NCR. Former TechOps Intern at Paytm, working on Linux, AWS, and full-stack systems. Projects, experience, and resume.";
+  "Abhinav Tiwary, full-stack and cloud engineer in Delhi NCR. Former TechOps Intern at Paytm, working on Linux, AWS, and full-stack systems. Projects and experience.";
 
-const inter = Inter({
+// One family for the whole site. The width axis (62 to 125) does the work a second typeface would.
+const archivo = Archivo({
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  axes: ["wdth"],
   variable: "--font-sans",
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  variable: "--font-mono",
   display: "swap",
 });
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f5f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#121110" },
+    { media: "(prefers-color-scheme: light)", color: "#ecf0f6" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c1634" },
   ],
 };
 
@@ -49,8 +43,6 @@ export const metadata: Metadata = {
     "abhiii9vvv",
     "Cloud Engineer",
     "Linux Engineer",
-    "L1 Support Engineer",
-    "Technical Support Engineer",
     "DevOps",
     "AWS",
     "Full-Stack Developer",
@@ -109,7 +101,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={`${inter.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={archivo.variable} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
@@ -118,7 +110,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main-content">{children}</main>
         <Footer />
         <CommandPalette />
-        <RecruiterView />
         <RevealObserver />
         <SmoothScroll />
       </body>

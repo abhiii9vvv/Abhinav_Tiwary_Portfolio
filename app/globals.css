@@ -3,66 +3,86 @@
 @tailwind utilities;
 
 /*
- * Tokens are RGB triplets so Tailwind can apply alpha (bg-ink/5 etc.).
- * Light is the base; dark applies from the OS preference unless the visitor
- * picked a theme, and always when [data-theme="dark"] is set.
+ * Palette comes from the portrait: navy studio backdrop, one vermilion accent,
+ * cool paper. Tokens are RGB triplets so Tailwind can apply alpha. Light is the
+ * base; dark follows the OS unless the visitor picked a theme.
  */
 :root {
-  --bg: 246 245 243;
-  --surface: 255 255 255;
-  --sunken: 237 235 232;
-  --ink: 24 22 21;
-  --muted: 94 89 84;
-  --line: 222 219 215;
-  --accent: 233 84 32; /* Ubuntu orange */
-  --accent-ink: 190 58 12; /* orange dark enough for text on light */
-  --on-accent: 255 255 255;
-  --ok: 21 128 61;
-  --shadow: 40 30 20;
+  --bg: 236 240 246;
+  --surface: 247 249 252;
+  --sunken: 222 228 238;
+  --ink: 15 28 66;
+  --muted: 76 88 122;
+  --line: 200 209 224;
+  --accent: 255 90 31;
+  --accent-ink: 184 52 6; /* accent dark enough for text on paper */
+  --on-accent: 15 28 66;
+  --ok: 21 108 61;
+  --shadow: 15 28 66;
+  /* The studio backdrop. Same in both themes because it is a photograph. */
+  --stage: 24 45 89;
+  --on-stage: 236 240 248;
+  --film: 12 30 84;
+  --dusk: 5 22 37; /* left edge of the contact photograph */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
   color-scheme: light;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: 18 17 16;
-    --surface: 27 26 24;
-    --sunken: 13 12 11;
-    --ink: 243 241 238;
-    --muted: 164 159 152;
-    --line: 48 46 43;
-    --accent: 240 98 46;
-    --accent-ink: 255 138 92;
-    --on-accent: 20 12 8;
-    --ok: 74 222 128;
-    --shadow: 0 0 0;
+    --bg: 12 22 52;
+    --surface: 19 32 70;
+    --sunken: 8 15 38;
+    --ink: 236 240 248;
+    --muted: 164 176 207;
+    --line: 45 60 106;
+    --accent-ink: 255 130 84;
+    --on-accent: 12 22 52;
+    --ok: 110 220 150;
+    --shadow: 3 7 20;
     color-scheme: dark;
   }
 }
 
 :root[data-theme="dark"] {
-  --bg: 18 17 16;
-  --surface: 27 26 24;
-  --sunken: 13 12 11;
-  --ink: 243 241 238;
-  --muted: 164 159 152;
-  --line: 48 46 43;
-  --accent: 240 98 46;
-  --accent-ink: 255 138 92;
-  --on-accent: 20 12 8;
-  --ok: 74 222 128;
-  --shadow: 0 0 0;
+  --bg: 12 22 52;
+  --surface: 19 32 70;
+  --sunken: 8 15 38;
+  --ink: 236 240 248;
+  --muted: 164 176 207;
+  --line: 45 60 106;
+  --accent-ink: 255 130 84;
+  --on-accent: 12 22 52;
+  --ok: 110 220 150;
+  --shadow: 3 7 20;
   color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
+  /* Reserve the scrollbar track so locking scroll for a modal doesn't shift the page. */
+  scrollbar-gutter: stable;
+  scrollbar-width: auto;
+  scrollbar-color: rgb(var(--ink) / 0.28) rgb(var(--bg));
+}
+/* The header is taller below lg because of the page-link row. */
+@media (max-width: 1023px) {
+  html {
+    scroll-padding-top: 7.5rem;
+  }
+}
+
+/* Inner scroll areas (palette list) get a quieter themed bar. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(var(--ink) / 0.22) transparent;
 }
 
 body {
   background-color: rgb(var(--bg));
   color: rgb(var(--ink));
-  font-family: var(--font-sans), Inter, system-ui, sans-serif;
+  font-family: var(--font-sans), system-ui, sans-serif;
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -70,13 +90,13 @@ body {
 }
 
 ::selection {
-  background: rgb(var(--accent) / 0.25);
+  background: rgb(var(--accent));
+  color: rgb(15 28 66);
 }
 
 :focus-visible {
   outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
-  border-radius: 6px;
 }
 
 @layer utilities {
@@ -89,61 +109,34 @@ body {
   .tabular {
     font-variant-numeric: tabular-nums;
   }
-  .shadow-soft {
-    box-shadow:
-      0 1px 0 rgb(var(--shadow) / 0.04),
-      0 12px 32px -12px rgb(var(--shadow) / 0.18);
-  }
   .shadow-lift {
-    box-shadow:
-      0 1px 0 rgb(var(--shadow) / 0.05),
-      0 30px 60px -20px rgb(var(--shadow) / 0.35);
+    box-shadow: 0 30px 60px -20px rgb(var(--shadow) / 0.45);
   }
-  /* Faint dot grid used behind the hero and a few feature tiles. */
-  .bg-dots {
-    background-image: radial-gradient(rgb(var(--ink) / 0.09) 1px, transparent 1px);
-    background-size: 22px 22px;
+  /* Poster type: heavy and condensed. */
+  .poster {
+    font-stretch: 62%;
+    font-weight: 800;
+    line-height: 0.86;
+    letter-spacing: -0.015em;
   }
-  .mask-fade-x {
-    mask-image: linear-gradient(to right, transparent, black 8%, black 92%, transparent);
-  }
-}
-
-/* Scroll reveal: elements start hidden only when JS has confirmed support. */
-.js [data-reveal] {
-  opacity: 0;
-  transform: translateY(24px);
-  transition:
-    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: var(--reveal-delay, 0ms);
-}
-.js [data-reveal].is-visible {
-  opacity: 1;
-  transform: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
-  .js [data-reveal] {
-    opacity: 1;
-    transform: none;
+  /* Section titles: heavy and wide, the other end of the same axis. */
+  .wide {
+    font-stretch: 118%;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.035em;
   }
 }
 
-@media print {
-  .no-print {
-    display: none !important;
-  }
+/* Underlined text link whose rule redraws on hover. */
+.link {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 100% 2px no-repeat;
+  padding-bottom: 3px;
+  transition: background-size 0.45s var(--ease);
+}
+.link:hover {
+  background-size: 0 2px;
+  background-position: 100% 100%;
 }
 
 /* Near-black brand marks follow the text color in dark mode. */
@@ -156,445 +149,201 @@ body {
   color: rgb(var(--ink)) !important;
 }
 
-/* Stack section: a short orange pulse runs down the request rail. */
-.stack-pulse {
-  background: linear-gradient(to bottom, transparent, rgb(var(--accent)), transparent) no-repeat;
-  background-size: 100% 22%;
-  animation: stack-pulse 3.2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-@keyframes stack-pulse {
-  from {
-    background-position: 0 -30%;
-  }
-  to {
-    background-position: 0 130%;
-  }
-}
-
-/* Inside inverted (bg-ink) blocks, near-black marks take the page background color. */
-:root .on-ink .brand-ink {
-  color: rgb(var(--bg)) !important;
-}
-
-/* The header is taller below lg because of the page-link row. */
-@media (max-width: 1023px) {
-  html {
-    scroll-padding-top: 7.5rem;
-  }
-}
-
-/* ── Ops scene (components/home/OpsScene.tsx) ───────────────────────── */
-.ops-mono {
-  font-family: var(--font-mono), "JetBrains Mono", ui-monospace, monospace;
-}
-.ops-surface {
-  fill: rgb(var(--surface));
-}
-.ops-sunken {
-  fill: rgb(var(--sunken));
-}
-.ops-line-stroke {
-  stroke: rgb(var(--line));
-}
-.ops-muted-fill {
-  fill: rgb(var(--muted));
-}
-.ops-ok-fill {
-  fill: rgb(var(--ok));
-}
-.ops-ink-fill {
-  fill: rgb(var(--ink));
-}
-
-/* Terminal lines type in once the section scrolls into view. */
-.js .ops-type {
+/* ── Scroll reveal. Hidden states apply only once JS is confirmed. ──── */
+.js [data-reveal] {
   opacity: 0;
-  animation: ops-type 0.45s ease-out forwards paused;
-}
-.js .is-visible .ops-type {
-  animation-play-state: running;
-}
-@keyframes ops-type {
-  from {
-    opacity: 0;
-    transform: translateX(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-.ops-cursor {
-  animation: ops-blink 1s steps(1) infinite;
-}
-@keyframes ops-blink {
-  50% {
-    opacity: 0;
-  }
-}
-
-/* Rack status lights: steady heartbeat plus fast disk activity. */
-.ops-led {
-  animation: ops-led 3.6s ease-in-out infinite;
-}
-.ops-led-fast {
-  animation: ops-blink 0.7s steps(1) infinite;
-}
-@keyframes ops-led {
-  0%,
-  100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.55;
-  }
-}
-
-/* Data flowing along the connectors. */
-.ops-flow {
-  stroke-dasharray: 3 11;
-  animation: ops-flow 1.2s linear infinite;
-}
-@keyframes ops-flow {
-  to {
-    stroke-dashoffset: -14;
-  }
-}
-
-/* CPU graph draws itself, holds, then redraws. */
-.ops-draw {
-  stroke-dasharray: 1;
-  stroke-dashoffset: 1;
-  animation: ops-draw 10s cubic-bezier(0.45, 0, 0.55, 1) infinite;
-}
-@keyframes ops-draw {
-  0% {
-    stroke-dashoffset: 1;
-    opacity: 1;
-  }
-  55%,
-  88% {
-    stroke-dashoffset: 0;
-    opacity: 1;
-  }
-  100% {
-    stroke-dashoffset: 0;
-    opacity: 0;
-  }
-}
-.ops-area,
-.ops-head {
-  animation: ops-reveal 10s ease-in-out infinite;
-}
-@keyframes ops-reveal {
-  0%,
-  45% {
-    opacity: 0;
-  }
-  58%,
-  88% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-/* "All systems operational" pulse. */
-.ops-ping {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ops-ping 3s cubic-bezier(0, 0, 0.2, 1) infinite;
-}
-@keyframes ops-ping {
-  from {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(3);
-    opacity: 0;
-  }
-}
-
-/* Request log scrolls upward forever (content is duplicated for a seamless loop). */
-.ops-scroll {
-  animation: ops-scroll 18s linear infinite;
-}
-@keyframes ops-scroll {
-  to {
-    transform: translateY(calc(var(--ops-log-h) * -1));
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .js .ops-type {
-    opacity: 1;
-    animation: none;
-  }
-  .ops-draw {
-    animation: none;
-    stroke-dashoffset: 0;
-  }
-  .ops-area,
-  .ops-head {
-    animation: none;
-    opacity: 1;
-  }
-  .ops-packet {
-    display: none;
-  }
-}
-
-/* ── Hero kinetic type (components/home/Hero.tsx) ───────────────────── */
-/* Each word slides up out of its own mask; exponential ease, no bounce. */
-.kt-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: bottom;
-  padding-bottom: 0.12em;
-  margin-bottom: -0.12em;
-}
-.kt-word {
-  display: inline-block;
-  animation: kt-in 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-  animation-delay: calc(140ms + var(--i) * 75ms);
-}
-@keyframes kt-in {
-  from {
-    transform: translateY(105%);
-  }
-  to {
-    transform: none;
-  }
-}
-
-/* ── Pipeline (components/home/Pipeline.tsx) ────────────────────────── */
-/* The running command types out character by character, with a caret. */
-.pipe-type {
-  width: calc(var(--chars) * 1ch);
-  border-right: 0.55em solid #ff8a5c;
-  animation:
-    pipe-type 0.7s steps(var(--chars)) both,
-    pipe-caret 0.8s steps(1) infinite;
-}
-@keyframes pipe-type {
-  from {
-    width: 0;
-  }
-}
-@keyframes pipe-caret {
-  50% {
-    border-color: transparent;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kt-word {
-    animation: none;
-  }
-}
-
-/* ── Scroll-triggered motion for the rest of the page ───────────────── */
-/* Section titles: words wait for their [data-reveal] block to enter view. */
-.js .kt-on-view {
-  animation-play-state: paused;
-}
-.js .is-visible .kt-on-view,
-.js .is-visible.kt-on-view {
-  animation-play-state: running;
-}
-
-/* Staggered children inside a revealed block (chips, list items, certs). */
-.js [data-reveal] .stg {
-  opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(20px);
   transition:
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(200ms + var(--i, 0) * 45ms);
+    opacity 0.8s var(--ease),
+    transform 0.8s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
 }
-.js [data-reveal].is-visible .stg {
+.js [data-reveal].is-visible {
   opacity: 1;
   transform: none;
 }
-
-/* Recognition: the trophy lands, then drifts. */
-.trophy {
-  animation: float 6s ease-in-out infinite;
-}
-
-/* Experience rail draws down once the timeline is in view. */
-.js .exp-fill {
-  transform: scaleY(0);
-  transition: transform 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.3s;
-}
-.js .is-visible .exp-fill,
-.js .is-visible.exp-fill {
+/* Pictures are uncovered from the bottom edge instead of fading. */
+.js [data-reveal="wipe"] {
+  opacity: 1;
   transform: none;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .js .kt-on-view {
-    animation: none;
-  }
-  .js [data-reveal] .stg {
-    opacity: 1;
-    transform: none;
-  }
-  .js .exp-fill {
-    transform: none;
-  }
+.js [data-reveal="wipe"] > .wipe {
+  clip-path: inset(100% 0 0 0);
+  transition: clip-path 1.1s var(--ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal="wipe"].is-visible > .wipe {
+  clip-path: inset(0);
 }
 
-/* ── Prompt Motion vocabulary ───────────────────────────────────────── */
-/* Accent word: italic in orange, set against the bold upright. */
-.kt-accent {
-  font-style: italic;
-  font-weight: 500;
-  color: rgb(var(--accent-ink));
-  padding-right: 0.06em;
+/* ── Hero poster (components/home/Hero.tsx) ─────────────────────────── */
+.stage {
+  background:
+    radial-gradient(60% 75% at 54% 42%, rgb(38 68 128), transparent 75%),
+    rgb(var(--stage));
 }
-
-/* Rubber stamp: slams down from oversize with a slight rotation. */
-/* Display is left to utilities (hidden sm:inline-block). Scaling from the right edge keeps
-   the oversized pre-slam state inside the card instead of widening the page. */
-.stamp {
-  transform-origin: right center;
-  border: 2px solid currentColor;
-  border-radius: 6px;
-  padding: 0.15em 0.55em;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  rotate: -8deg;
+.hero-letter {
+  display: inline-block;
+  animation: letter-up 1s var(--ease) both;
+  animation-delay: calc(120ms + var(--i) * 35ms);
 }
-.js [data-reveal] .stamp {
-  opacity: 0;
-  scale: 2.4;
+@keyframes letter-up {
+  from {
+    transform: translateY(115%) scaleY(1.35);
+  }
 }
-.js [data-reveal].is-visible .stamp {
-  animation: stamp 0.45s cubic-bezier(0.2, 0, 0, 1) forwards;
-  animation-delay: var(--stamp-delay, 0.7s);
+.hero-portrait {
+  animation: portrait-in 1.2s var(--ease) both;
 }
-@keyframes stamp {
-  to {
-    opacity: 1;
-    scale: 1;
+@keyframes portrait-in {
+  from {
+    transform: translateY(9%);
+    opacity: 0;
   }
 }
 
-/* Slam lines: condensed type that drops in line by line, hard stop. */
-.slam {
-  display: block;
+/* ── Stack film (components/home/Stack.tsx) ─────────────────────────── */
+.film-frame {
+  object-fit: cover;
+  /* Feather the frame so the filmed backdrop melts into the section color. */
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+.film {
+  --film-h: min(calc(100dvh - 4rem), 48vw);
+}
+.film-layers {
+  row-gap: 0.9rem;
+}
+.film-layer {
+  transition:
+    opacity 0.6s var(--ease),
+    transform 0.6s var(--ease);
+}
+[data-film="on"] .film-scroll {
+  height: 320vh;
+}
+[data-film="on"] .film-pin {
+  position: sticky;
+  top: 4rem;
+  height: calc(100dvh - 4rem);
   overflow: hidden;
 }
-.slam > span {
-  display: block;
+[data-film="on"] .film-layer:not([data-lit]) {
+  opacity: 0;
+  transform: translateY(14px);
 }
-.js [data-reveal] .slam > span {
-  translate: 0 110%;
+@media (max-width: 1023px) {
+  [data-film="on"] .film-pin {
+    top: 6.8rem;
+    height: calc(100dvh - 6.8rem);
+  }
+  /* No room for five lists under the film, so each layer replaces the last. */
+  [data-film="on"] .film-layer {
+    grid-area: 1 / 1;
+  }
+  [data-film="on"] .film-layer[data-lit]:has(+ .film-layer[data-lit]) {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-14px);
+  }
 }
-.js [data-reveal].is-visible .slam > span {
-  animation: slam 0.55s cubic-bezier(0.7, 0, 0.2, 1) forwards;
-  animation-delay: calc(0.25s + var(--i, 0) * 0.18s);
-}
-@keyframes slam {
-  to {
-    translate: 0 0;
+@media (min-width: 1024px) {
+  /* Rows line up with the five slabs in the open frame. */
+  .film-layers {
+    height: var(--film-h);
+    padding-left: 1rem;
+    grid-template-rows: repeat(5, 1fr);
+    row-gap: 0;
   }
 }
 
-/* Key-value card: each line types in, then the caret blinks on the last. */
-.js [data-reveal] .kv-line {
-  clip-path: inset(0 100% 0 0);
+/* ── Experience: the employer name widens along the type axis. ──────── */
+.org {
+  font-stretch: 78%;
+  font-weight: 750;
+  letter-spacing: -0.025em;
+  transition:
+    font-stretch 0.6s var(--ease),
+    color 0.3s;
 }
-.js [data-reveal].is-visible .kv-line {
-  animation: kv-type 0.5s steps(16) forwards;
-  animation-delay: calc(0.4s + var(--i, 0) * 0.45s);
+.role:hover .org {
+  font-stretch: 118%;
 }
-@keyframes kv-type {
-  to {
-    clip-path: inset(0 0 0 0);
+
+/* ── Scroll-linked motion ───────────────────────────────────────────── */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    /* As the hero leaves, the two names part and the portrait holds the frame. */
+    .hero-first,
+    .hero-last {
+      animation: part-left linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+    .hero-last {
+      animation-name: part-right;
+    }
+    .hero-hold {
+      animation: hold linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 90vh;
+    }
+    /* Screenshots travel a little inside their plates. */
+    .drift {
+      animation: drift linear both;
+      animation-timeline: view();
+    }
   }
 }
-.kv-caret {
-  animation: ops-blink 1s steps(1) infinite;
+@keyframes part-left {
+  to {
+    transform: translateX(-9vw);
+  }
+}
+@keyframes part-right {
+  to {
+    transform: translateX(9vw);
+  }
+}
+@keyframes hold {
+  to {
+    transform: translateY(14%);
+  }
+}
+@keyframes drift {
+  from {
+    transform: translateY(var(--drift, 7%));
+  }
+  to {
+    transform: translateY(calc(var(--drift, 7%) * -1));
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] .stamp,
-  .js [data-reveal] .slam > span,
-  .js [data-reveal] .kv-line {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js [data-reveal] {
     opacity: 1;
-    scale: 1;
-    translate: none;
-    clip-path: none;
-    animation: none;
-  }
-}
-
-/* ── Scroll-linked effects (browsers with view timelines) ───────────── */
-@supports (animation-timeline: view()) {
-  /* Thin progress bar along the top of the page. */
-  .scroll-progress {
-    position: fixed;
-    inset: 0 0 auto 0;
-    z-index: 60;
-    height: 2px;
-    background: rgb(var(--accent));
-    transform-origin: 0 50%;
-    animation: grow-x linear both;
-    animation-timeline: scroll(root);
-  }
-  /* Experience rail tracks the scroll instead of drawing once. */
-  .js .exp-fill {
-    transition: none;
-    animation: grow-y linear both;
-    animation-timeline: view();
-    animation-range: entry 30% exit 40%;
-  }
-}
-@keyframes grow-x {
-  from {
-    transform: scaleX(0);
-  }
-}
-@keyframes grow-y {
-  from {
-    transform: scaleY(0);
-  }
-  to {
     transform: none;
   }
-}
-@media (prefers-reduced-motion: reduce) {
-  .scroll-progress,
-  .js .exp-fill {
-    animation: none !important;
+  .js [data-reveal="wipe"] > .wipe {
+    clip-path: none;
   }
 }
 
-/* Faceplate activity LED (components/home/Work.tsx). */
-.led-blink {
-  animation: led-blink 1.8s steps(1, end) infinite;
-}
-@keyframes led-blink {
-  0%,
-  62%,
-  70%,
-  100% {
-    opacity: 1;
-  }
-  64%,
-  68%,
-  84% {
-    opacity: 0.25;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .led-blink {
-    animation: none;
+@media print {
+  .no-print {
+    display: none !important;
   }
 }
 
@@ -609,62 +358,10 @@ html.lenis body {
 .lenis.lenis-stopped {
   overflow: clip;
 }
-
-/* ── Journey: blocks rise out of depth as they enter the viewport ─────── */
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .journey {
-      animation: journey-in linear both;
-      animation-timeline: view();
-      animation-range: entry 0% cover 32%;
-      transform-origin: 50% 100%;
-    }
-    .journey-wrap {
-      perspective: 1400px;
-    }
-  }
+/* Rules from lenis/dist/lenis.css: nested scrollers keep their scroll from chaining to the page. */
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
 }
-@keyframes journey-in {
-  from {
-    opacity: 0.15;
-    transform: perspective(1400px) rotateX(18deg) translateY(90px) scale(0.92);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
-/* Contact prompt: the ssh command types, then "connected" appears (components/home/Contact.tsx). */
-.js [data-reveal] .ssh-type {
-  width: 0;
-}
-.js [data-reveal] .ssh-ok {
-  opacity: 0;
-}
-.js [data-reveal].is-visible .ssh-type {
-  animation: ssh-type 1s steps(21, end) 0.3s forwards;
-}
-.js [data-reveal].is-visible .ssh-ok {
-  animation: ssh-fade 0.3s ease-out 1.45s forwards;
-}
-@keyframes ssh-type {
-  to {
-    width: 21ch;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .js [data-reveal] .ssh-type {
-    width: auto;
-    animation: none;
-  }
-  .js [data-reveal] .ssh-ok {
-    opacity: 1;
-    animation: none;
-  }
-}
-@keyframes ssh-fade {
-  to {
-    opacity: 1;
-  }
+.lenis.lenis-smooth iframe {
+  pointer-events: none;
 }

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Ops } from "@/components/home/Ops";
 import { Stack } from "@/components/home/Stack";
 import { Contact } from "@/components/home/Contact";
 import { PageHeader } from "@/components/ui";
@@ -22,7 +21,6 @@ export default function Page() {
     <>
       <StructuredData path="/skills" pageName="Tech stack" />
       <PageHeader title="Abhinav Tiwary's tech stack" intro={DESCRIPTION} />
-      <Ops />
       <Stack />
       <Contact />
     </>
