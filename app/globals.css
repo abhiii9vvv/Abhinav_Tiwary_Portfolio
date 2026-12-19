@@ -489,3 +489,110 @@ html.lenis body {
 .lenis.lenis-smooth iframe {
   pointer-events: none;
 }
+
+/* Tivi, the floating guide bot. It pops in once three.js is ready. */
+.tivi {
+  will-change: transform;
+}
+.tivi-body {
+  opacity: 0;
+  scale: 0.3;
+  translate: 0 30px;
+  transition: opacity 0.6s var(--ease), scale 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), translate 0.9s var(--ease);
+  filter: drop-shadow(0 10px 18px rgb(var(--shadow) / 0.28));
+}
+.tivi[data-ready="true"] .tivi-body {
+  opacity: 1;
+  scale: 1;
+  translate: 0 0;
+}
+.tivi-close {
+  opacity: 0;
+  scale: 0.8;
+  transition: opacity 0.2s ease, scale 0.2s ease;
+}
+.tivi:hover .tivi-close,
+.tivi-close:focus-visible {
+  opacity: 1;
+  scale: 1;
+}
+@media (hover: none) {
+  .tivi-close {
+    opacity: 0.75;
+    scale: 1;
+  }
+}
+.tivi-tip {
+  opacity: 0;
+  translate: 0 8px;
+  scale: 0.9;
+  transition: opacity 0.3s ease, translate 0.45s var(--ease), scale 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.tivi-tip[data-side="left"] {
+  right: 82%;
+  transform-origin: right bottom;
+  border-bottom-right-radius: 0.3rem;
+}
+.tivi-tip[data-side="right"] {
+  left: 82%;
+  transform-origin: left bottom;
+  border-bottom-left-radius: 0.3rem;
+}
+.tivi-tip[data-on="true"] {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+}
+.tivi-panel {
+  opacity: 0;
+  translate: 0 16px;
+  scale: 0.96;
+  transform-origin: bottom right;
+  visibility: hidden;
+  transition: opacity 0.25s ease, translate 0.45s var(--ease), scale 0.45s var(--ease), visibility 0s linear 0.45s;
+}
+.tivi-panel[data-open="true"] {
+  opacity: 1;
+  translate: 0 0;
+  scale: 1;
+  visibility: visible;
+  transition: opacity 0.25s ease, translate 0.45s var(--ease), scale 0.45s var(--ease), visibility 0s;
+}
+.tivi-msg {
+  animation: tivi-in 0.4s var(--ease) both;
+}
+@keyframes tivi-in {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+.tivi-dot {
+  height: 0.4rem;
+  width: 0.4rem;
+  border-radius: 999px;
+  background: rgb(var(--muted));
+  animation: tivi-dot 1s ease-in-out infinite;
+}
+@keyframes tivi-dot {
+  0%, 60%, 100% {
+    translate: 0 0;
+    opacity: 0.5;
+  }
+  30% {
+    translate: 0 -4px;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tivi-body,
+  .tivi-tip,
+  .tivi-panel {
+    scale: 1;
+    translate: none;
+  }
+  .tivi-msg,
+  .tivi-dot {
+    animation: none;
+  }
+}

@@ -7,6 +7,7 @@ import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/Reveal";
 import { Interactions } from "@/components/Interactions";
 import { SmoothScroll } from "@/components/SmoothScroll";
+import { Tivi } from "@/components/Tivi";
 import { CommandPalette } from "@/components/overlays/CommandPalette";
 import { themeBootScript } from "@/lib/theme";
 import { SITE_URL } from "@/lib/site";
@@ -122,6 +123,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <RevealObserver />
         <Interactions />
         <SmoothScroll />
+        <Tivi />
       </body>
     </html>
   );

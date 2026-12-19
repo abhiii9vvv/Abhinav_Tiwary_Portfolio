@@ -93,6 +93,7 @@ export function CommandPalette() {
         },
       },
       { id: "theme", group: "Actions", label: "Toggle light / dark theme", icon: MoonIcon, run: () => toggleTheme() },
+      { id: "tivi", group: "Actions", label: "Show or hide Tivi, the guide bot", icon: HashIcon, run: () => window.dispatchEvent(new Event("tivi-toggle")) },
       { id: "github", group: "Elsewhere", label: "GitHub", hint: "@abhiii9vvv", icon: GithubIcon, run: external(profile.github) },
       { id: "linkedin", group: "Elsewhere", label: "LinkedIn", hint: "in/abhinavtiwary", icon: LinkedinIcon, run: external(profile.linkedin) },
     ];
