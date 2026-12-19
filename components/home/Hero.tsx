@@ -3,14 +3,14 @@ import Link from "next/link";
 import { profile } from "@/content/profile";
 import { ArrowRightIcon } from "@/components/icons/ui";
 
+// The word rises as one piece: splitting it into inline-block letters would
+// switch off the font's kerning (W-A, A-V, R-Y open up visibly in Redound).
 function Letters({ text, from }: { text: string; from: number }) {
   return (
     <span aria-hidden="true" className="inline-block overflow-hidden pb-[0.02em]">
-      {text.split("").map((c, i) => (
-        <span key={i} className="hero-letter" style={{ "--i": from + i } as React.CSSProperties}>
-          {c}
-        </span>
-      ))}
+      <span className="hero-letter" style={{ "--i": from } as React.CSSProperties}>
+        {text}
+      </span>
     </span>
   );
 }
@@ -29,7 +29,7 @@ export function Hero() {
     >
       <h1
         aria-label={profile.name}
-        className="poster flex flex-col px-4 pt-6 whitespace-nowrap text-[28.5vw] uppercase text-accent sm:px-8 lg:absolute lg:inset-x-0 lg:top-[8%] lg:flex-row lg:justify-between lg:px-[2.2vw] lg:pt-0 lg:text-[min(13.9vw,36dvh)]"
+        className="poster flex flex-col px-4 pt-6 whitespace-nowrap text-[21.5vw] uppercase text-accent sm:px-8 lg:absolute lg:inset-x-0 lg:top-[8%] lg:flex-row lg:justify-between lg:pl-[2.2vw] lg:pr-[6.5vw] lg:pt-0 lg:text-[min(10.4vw,28dvh)]"
       >
         <span className="hero-first block">
           <Letters text={profile.firstName} from={0} />

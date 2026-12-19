@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import { Manrope } from "next/font/google";
+import localFont from "next/font/local";
 import { profile } from "@/content/profile";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
@@ -14,11 +15,18 @@ const OG_TITLE = `${profile.name} | ${profile.role}`;
 const OG_DESCRIPTION =
   "Abhinav Tiwary, full-stack and cloud engineer in Delhi NCR. Former TechOps Intern at Paytm, working on Linux, AWS, and full-stack systems. Projects and experience.";
 
-// One family for the whole site. The width axis (62 to 125) does the work a second typeface would.
-const archivo = Archivo({
+// Body and interface text: a geometric sans that sits well under Redound's caps.
+const manrope = Manrope({
   subsets: ["latin"],
-  axes: ["wdth"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+// Redound (Huntype Studio) for display type only: caps, one weight.
+// Free for personal use; a commercial licence is needed for any paid work.
+const redound = localFont({
+  src: "./fonts/redound-regular.ttf",
+  variable: "--font-display",
   display: "swap",
 });
 
@@ -101,7 +109,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en-IN" className={archivo.variable} suppressHydrationWarning>
+    <html lang="en-IN" className={`${manrope.variable} ${redound.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
       </head>
