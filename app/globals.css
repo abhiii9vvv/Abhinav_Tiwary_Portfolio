@@ -357,59 +357,28 @@ body {
   }
 }
 
-/* ── Stack film (components/home/Stack.tsx) ─────────────────────────── */
-.film-frame {
-  object-fit: cover;
-  /* Feather the frame so the filmed backdrop melts into the section color. */
-  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+/* ── Stack keyboard (components/home/StackKeys.tsx) ────────────────── */
+.stack-board canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  /* Feather the edges so the board melts into the section. */
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent),
+    linear-gradient(to bottom, transparent, #000 5%, #000 95%, transparent);
+  mask-composite: intersect;
+  -webkit-mask-composite: source-in;
 }
-.film {
-  --film-h: min(calc(100dvh - 4rem), 48vw);
-}
-.film-layers {
-  row-gap: 0.9rem;
-}
-.film-layer {
-  transition:
-    opacity 0.6s var(--ease),
-    transform 0.6s var(--ease);
-}
-[data-film="on"] .film-scroll {
-  height: 320vh;
-}
-[data-film="on"] .film-pin {
-  position: sticky;
-  top: 4rem;
-  height: calc(100dvh - 4rem);
+/* The list is for screen readers, unless WebGL is missing; then it replaces the board. */
+.stack-board:not([data-webgl="off"]) + .stack-fallback {
+  position: absolute;
+  width: 1px;
+  height: 1px;
   overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
-[data-film="on"] .film-layer:not([data-lit]) {
-  opacity: 0;
-  transform: translateY(14px);
-}
-@media (max-width: 1023px) {
-  [data-film="on"] .film-pin {
-    top: 6.8rem;
-    height: calc(100dvh - 6.8rem);
-  }
-  /* No room for five lists under the film, so each layer replaces the last. */
-  [data-film="on"] .film-layer {
-    grid-area: 1 / 1;
-  }
-  [data-film="on"] .film-layer[data-lit]:has(+ .film-layer[data-lit]) {
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-14px);
-  }
-}
-@media (min-width: 1024px) {
-  /* Rows line up with the five slabs in the open frame. */
-  .film-layers {
-    height: var(--film-h);
-    padding-left: 1rem;
-    grid-template-rows: repeat(5, 1fr);
-    row-gap: 0;
-  }
+.stack-board[data-webgl="off"] {
+  display: none;
 }
 
 /* ── Experience: the employer name opens up on hover. ─────────────── */
