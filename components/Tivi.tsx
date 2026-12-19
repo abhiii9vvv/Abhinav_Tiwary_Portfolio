@@ -242,7 +242,9 @@ export function Tivi() {
         lastScroll = sy;
         scrollV += (instant - scrollV) * (1 - Math.exp(-6 * dt));
 
-        let [tx, ty] = target(vw, vh, size);
+        const goal = target(vw, vh, size);
+        const tx = goal[0];
+        let ty = goal[1];
         if (!openRef.current) ty += clamp(scrollV * 0.035, -40, 40); // trails the scroll a touch
 
         if (still) {
