@@ -41,8 +41,8 @@ export function Nav() {
               <Link
                 href={l.href}
                 aria-current={pathname === l.href ? "page" : undefined}
-                className={`rounded-lg px-3 py-2 text-sm transition-colors hover:bg-ink/5 hover:text-ink ${
-                  pathname === l.href ? "bg-ink/5 font-medium text-ink" : "text-muted"
+                className={`link-in mx-3 py-1 text-sm hover:text-ink ${
+                  pathname === l.href ? "font-medium text-ink" : "text-muted"
                 }`}
               >
                 {l.label}
@@ -67,16 +67,19 @@ export function Nav() {
             className="grid h-9 w-9 place-items-center rounded-lg border border-line bg-surface text-muted transition-colors hover:text-ink"
             aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
           >
-            {theme === "dark" ? <SunIcon className="h-4 w-4" /> : <MoonIcon className="h-4 w-4" />}
+            {theme === "dark" ? <SunIcon key="sun" className="pop h-4 w-4" /> : <MoonIcon key="moon" className="pop h-4 w-4" />}
           </button>
           <Link
             href="/contact"
+            data-magnetic
+            data-press
             className="flex h-9 items-center whitespace-nowrap bg-accent px-4 text-sm font-semibold text-on-accent transition-colors hover:bg-ink hover:text-bg active:translate-y-px"
           >
             Contact
           </Link>
         </div>
       </nav>
+      <div aria-hidden="true" className="progress" />
 
       {/* Phones and tablets: page links stay visible in a scrollable row. */}
       <nav aria-label="Pages" className="border-t border-line/70 lg:hidden">

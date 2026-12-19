@@ -14,24 +14,24 @@ export function Footer() {
             {profile.role}. Based in {profile.location}.
           </p>
           <p className="mt-3 flex gap-4">
-            <a href={profile.github} rel="me noopener noreferrer" target="_blank" className="hover:text-ink">
+            <a href={profile.github} rel="me noopener noreferrer" target="_blank" className="link-in hover:text-ink">
               GitHub
             </a>
-            <a href={profile.linkedin} rel="me noopener noreferrer" target="_blank" className="hover:text-ink">
+            <a href={profile.linkedin} rel="me noopener noreferrer" target="_blank" className="link-in hover:text-ink">
               LinkedIn
             </a>
-            <a href={`mailto:${profile.email}`} rel="me" className="hover:text-ink">
+            <a href={`mailto:${profile.email}`} rel="me" className="link-in hover:text-ink">
               Email
             </a>
           </p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
           {navLinks.map((l) => (
-            <Link key={l.href} href={l.href} className="hover:text-ink">
+            <Link key={l.href} href={l.href} className="link-in hover:text-ink">
               {l.label}
             </Link>
           ))}
-          <Link href="/contact" className="hover:text-ink">
+          <Link href="/contact" className="link-in hover:text-ink">
             Contact
           </Link>
         </nav>

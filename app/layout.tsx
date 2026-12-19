@@ -5,6 +5,7 @@ import { profile } from "@/content/profile";
 import { Nav } from "@/components/Nav";
 import { Footer } from "@/components/Footer";
 import { RevealObserver } from "@/components/Reveal";
+import { Interactions } from "@/components/Interactions";
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { CommandPalette } from "@/components/overlays/CommandPalette";
 import { themeBootScript } from "@/lib/theme";
@@ -119,6 +120,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Footer />
         <CommandPalette />
         <RevealObserver />
+        <Interactions />
         <SmoothScroll />
       </body>
     </html>

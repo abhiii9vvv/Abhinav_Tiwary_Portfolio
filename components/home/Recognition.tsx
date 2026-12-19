@@ -26,7 +26,7 @@ export function Recognition() {
         <SectionHead title="Prizes, practice, certificates" />
 
         <div className="mt-14 grid gap-5 lg:grid-cols-12 lg:grid-rows-[auto_auto]">
-          <article data-reveal className="flex flex-col justify-between gap-16 bg-accent p-6 text-[#0f1c42] sm:p-10 lg:col-span-7 lg:row-span-2">
+          <article data-reveal style={{ "--spot": "#ffffff" } as React.CSSProperties} className="spot flex flex-col justify-between gap-16 bg-accent p-6 text-[#0f1c42] sm:p-10 lg:col-span-7 lg:row-span-2">
             <p className="poster text-[clamp(5.5rem,17vw,17rem)] uppercase">
               2nd
               <span className="block text-[0.46em] leading-[0.95]">Runner-up</span>
@@ -42,7 +42,7 @@ export function Recognition() {
             </div>
           </article>
 
-          <article data-reveal className="bg-ink p-6 text-bg sm:p-10 lg:col-span-5">
+          <article data-reveal className="spot bg-ink p-6 text-bg sm:p-10 lg:col-span-5">
             <Tile brand="AWS" />
             <p className="poster mt-6 text-7xl uppercase sm:text-8xl">First to finish</p>
             <h3 className="mt-8 text-xl font-semibold tracking-tight">{community.event}</h3>
@@ -51,15 +51,15 @@ export function Recognition() {
             </p>
           </article>
 
-          <article data-reveal className="grid gap-8 bg-sunken p-6 sm:grid-cols-2 sm:p-10 lg:col-span-5">
+          <article data-reveal className="spot grid gap-8 bg-sunken p-6 sm:grid-cols-2 sm:p-10 lg:col-span-5">
             <div>
               <Tile brand="LeetCode" />
-              <p className="poster mt-5 text-7xl">250+</p>
+              <p data-count="250" data-suffix="+" className="poster tabular mt-5 text-7xl">250+</p>
               <p className="mt-3 leading-snug text-muted">LeetCode problems solved</p>
             </div>
             <div>
               <Tile brand="GitHub" />
-              <p className="poster mt-5 text-7xl">1,000+</p>
+              <p data-count="1000" data-suffix="+" className="poster tabular mt-5 text-7xl">1,000+</p>
               <p className="mt-3 leading-snug text-muted">GitHub contributions</p>
             </div>
           </article>

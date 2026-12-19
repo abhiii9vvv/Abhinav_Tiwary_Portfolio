@@ -64,6 +64,8 @@ export function Hero() {
       <div className="relative flex gap-6 bg-stage px-4 pb-12 sm:px-8 lg:absolute lg:bottom-[7%] lg:right-0 lg:flex-col lg:items-end lg:gap-5 lg:bg-transparent lg:p-0 lg:pr-[2.2vw]">
         <Link
           href="/work"
+          data-magnetic
+          data-press
           className="group inline-flex animate-rise items-center gap-3 bg-accent px-6 py-4 font-semibold text-[#0f1c42] transition-colors [animation-delay:760ms] hover:bg-on-stage active:translate-y-px"
         >
           See my work

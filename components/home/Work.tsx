@@ -73,6 +73,7 @@ function ProjectPlate({ plate, index }: { plate: Plate; index: number }) {
           rel="noopener noreferrer"
           aria-label={`Visit ${p.name}`}
           data-reveal="wipe"
+          data-cursor="Visit site ↗"
           className="group block overflow-hidden"
         >
           <div className="wipe overflow-hidden" style={{ background: plate.color }}>

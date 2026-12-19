@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { CheckIcon, CopyIcon } from "@/components/icons/ui";
 
-export function CopyEmail({ email, className = "" }: { email: string; className?: string }) {
+export function CopyEmail({ email, className = "", magnetic = false }: { email: string; className?: string; magnetic?: boolean }) {
   const [copied, setCopied] = useState(false);
 
   return (
@@ -16,9 +16,10 @@ export function CopyEmail({ email, className = "" }: { email: string; className?
         })
       }
       className={className}
+      data-magnetic={magnetic || undefined}
       aria-label={copied ? "Email copied" : `Copy email address ${email}`}
     >
-      {copied ? <CheckIcon className="h-4 w-4" /> : <CopyIcon className="h-4 w-4" />}
+      {copied ? <CheckIcon key="check" className="pop h-4 w-4" /> : <CopyIcon key="copy" className="h-4 w-4" />}
       <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
     </button>
   );

@@ -35,6 +35,7 @@ export function Contact() {
             <span className="link">{profile.email}</span>
           </a>
           <CopyEmail
+            magnetic
             email={profile.email}
             className="inline-flex items-center gap-2 bg-on-stage px-5 py-3 font-semibold text-stage transition-colors hover:bg-accent hover:text-[#0f1c42] active:translate-y-px"
           />
