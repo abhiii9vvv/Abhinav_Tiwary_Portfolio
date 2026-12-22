@@ -93,6 +93,19 @@ export function CommandPalette() {
         },
       },
       { id: "theme", group: "Actions", label: "Toggle light / dark theme", icon: MoonIcon, run: () => toggleTheme() },
+      {
+        id: "film",
+        group: "Actions",
+        label: "Play the 3D film",
+        icon: ArrowRightIcon,
+        run: () => {
+          if (window.location.pathname === "/") return void window.dispatchEvent(new Event("play-film"));
+          try {
+            sessionStorage.setItem("play-film", "1");
+          } catch {}
+          router.push("/");
+        },
+      },
       { id: "tivi", group: "Actions", label: "Show or hide Tivi, the guide bot", icon: HashIcon, run: () => window.dispatchEvent(new Event("tivi-toggle")) },
       { id: "github", group: "Elsewhere", label: "GitHub", hint: "@abhiii9vvv", icon: GithubIcon, run: external(profile.github) },
       { id: "linkedin", group: "Elsewhere", label: "LinkedIn", hint: "in/abhinavtiwary", icon: LinkedinIcon, run: external(profile.linkedin) },

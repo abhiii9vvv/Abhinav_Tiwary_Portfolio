@@ -596,3 +596,240 @@ html.lenis body {
     animation: none;
   }
 }
+
+/* ── Scroll film (components/home/Film.tsx) ─────────────────────────── */
+.film {
+  --head: 4rem;
+  height: 720vh;
+  background: rgb(var(--bg));
+}
+.film-stage {
+  position: sticky;
+  top: var(--head);
+  height: calc(100vh - var(--head));
+  height: calc(100svh - var(--head));
+  overflow: hidden;
+}
+@media (max-width: 1023px) {
+  .film {
+    --head: 7rem;
+    height: 620vh;
+  }
+}
+.film canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: grab;
+  touch-action: pan-y;
+  transition: opacity 0.9s ease;
+}
+.film[data-status="ready"] canvas {
+  opacity: 1;
+}
+.film canvas[data-drag="on"] {
+  cursor: grabbing;
+}
+/* Keeps the captions readable over the set. */
+.film-scrim {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to top, rgb(var(--bg)) 11rem, rgb(var(--bg) / 0.85) 16rem, transparent 24rem);
+}
+.film-shots {
+  position: absolute;
+  inset: auto 1rem 5rem 1rem;
+  height: 13.5rem;
+  pointer-events: none;
+}
+.film-shot {
+  position: absolute;
+  inset: 0 0 auto 0;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 18px;
+  transition:
+    opacity 0.3s ease,
+    translate 0.6s var(--ease),
+    visibility 0s linear 0.3s;
+}
+.film-shot[data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition:
+    opacity 0.5s ease 0.12s,
+    translate 0.8s var(--ease) 0.12s,
+    visibility 0s;
+}
+.film-controls {
+  position: absolute;
+  left: 1rem;
+  bottom: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  font-weight: 600;
+}
+.film-play {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 6.4rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  background: rgb(var(--ink));
+  color: rgb(var(--bg));
+}
+.film-skip {
+  padding: 0.6rem 0;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+/* The lift panel. */
+.film-lift {
+  position: absolute;
+  right: 0.75rem;
+  top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+.film-lift button {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+.film-lift-no {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font-weight: 700;
+  transition: background-color 0.3s, color 0.3s;
+}
+.film-lift-name {
+  display: none;
+  padding: 0.2rem 0.6rem;
+  background: rgb(var(--surface));
+  color: rgb(var(--ink));
+  font-size: 0.875rem;
+  font-weight: 600;
+  opacity: 0;
+  translate: 8px 0;
+  transition: opacity 0.25s, translate 0.35s var(--ease);
+}
+.film-lift button:hover .film-lift-name,
+.film-lift button:focus-visible .film-lift-name,
+.film-lift button[aria-current] .film-lift-name {
+  opacity: 1;
+  translate: 0 0;
+}
+.film-lift button:hover .film-lift-no {
+  background: rgb(var(--ink));
+  color: rgb(var(--bg));
+}
+.film-lift button[aria-current] .film-lift-no {
+  background: rgb(var(--accent));
+  color: #0f1c42;
+}
+/* Same query as SIDE in Film.tsx, which frames the camera to match. */
+@media (min-width: 640px) and (min-aspect-ratio: 23/20) {
+  .film {
+    --pad: 1rem;
+  }
+  .film-scrim {
+    background: linear-gradient(to right, rgb(var(--bg) / 0.94) 8%, rgb(var(--bg) / 0.7) 26%, transparent 46%);
+  }
+  .film-shots {
+    inset: 0 auto 0 var(--pad);
+    width: min(29vw, 30rem);
+    height: auto;
+  }
+  .film-shot {
+    inset: 0 0 auto 0;
+    top: 46%;
+    transform: translateY(-50%);
+  }
+  .film-controls {
+    left: var(--pad);
+    bottom: 2.5rem;
+  }
+  .film-lift {
+    right: 2rem;
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .film-lift-name {
+    display: block;
+  }
+}
+@media (min-width: 1024px) and (min-aspect-ratio: 23/20) {
+  .film {
+    --pad: max(3rem, calc((100vw - 1560px) / 2 + 3rem));
+  }
+}
+/* Phones on their side. */
+@media (min-aspect-ratio: 23/20) and (max-height: 520px) {
+  .film-shot :is(h2, h3) {
+    font-size: 1.25rem;
+    line-height: 1.1;
+  }
+  .film-shot p {
+    margin-top: 0.4rem;
+    margin-bottom: 0;
+    font-size: 0.8125rem;
+    line-height: 1.45;
+  }
+  .film-shot {
+    top: 38%;
+  }
+  .film-shot a {
+    margin-top: 0.6rem;
+    padding: 0.5rem 0.9rem;
+    font-size: 0.875rem;
+  }
+  .film-controls {
+    bottom: 0.6rem;
+  }
+  .film-lift {
+    right: 0.75rem;
+  }
+  .film-lift-no {
+    width: 2.1rem;
+    height: 2.1rem;
+  }
+}
+/* No WebGL: the captions become an ordinary list. */
+.film[data-status="off"] {
+  height: auto;
+}
+.film[data-status="off"] .film-stage {
+  position: static;
+  height: auto;
+}
+.film[data-status="off"] :is(canvas, .film-scrim, .film-controls, .film-lift) {
+  display: none;
+}
+.film[data-status="off"] .film-shots {
+  position: static;
+  width: auto;
+  height: auto;
+  display: grid;
+  gap: 3rem;
+  padding: 6rem max(1rem, 4vw);
+}
+.film[data-status="off"] .film-shot {
+  position: static;
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  translate: none;
+}

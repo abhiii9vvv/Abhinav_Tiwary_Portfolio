@@ -1,4 +1,5 @@
 import { Hero } from "@/components/home/Hero";
+import { Film } from "@/components/home/Film";
 import { Work } from "@/components/home/Work";
 import { Experience } from "@/components/home/Experience";
 import { Stack } from "@/components/home/Stack";
@@ -12,6 +13,7 @@ export default function Home() {
     <>
       <StructuredData />
       <Hero />
+      <Film />
       <Work />
       <Stack />
       <Experience />
