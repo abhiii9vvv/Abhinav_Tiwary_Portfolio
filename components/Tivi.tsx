@@ -18,23 +18,23 @@ type Stop = { a: [number, number]; b: [number, number]; line: string };
 
 // Viewport fractions for Tivi's centre. Edges only, so it rarely covers text.
 const STOPS: Record<string, Stop> = {
-  top: { a: [0.88, 0.5], b: [0.9, 0.62], line: "Hi, I'm Tivi! Click me if you have a question about Abhinav." },
-  film: { a: [0.93, 0.86], b: [0.93, 0.86], line: "Five floors, one booking. Drag to look around." },
-  work: { a: [0.93, 0.32], b: [0.93, 0.7], line: "Projects he built and shipped. Each one is live." },
-  stack: { a: [0.08, 0.64], b: [0.08, 0.8], line: "Every layer, from the interface down to the Linux box." },
-  experience: { a: [0.93, 0.34], b: [0.93, 0.7], line: "Where he's worked, Paytm TechOps included." },
-  recognition: { a: [0.07, 0.38], b: [0.07, 0.7], line: "Hackathon wins and certificates." },
-  about: { a: [0.93, 0.32], b: [0.93, 0.66], line: "The person behind the commits." },
-  contact: { a: [0.86, 0.4], b: [0.84, 0.56], line: "Say hello! Or ask me how to reach him." },
+  top: { a: [0.88, 0.5], b: [0.9, 0.62], line: "Hi, I'm Tivi. Click me to ask about Abhinav." },
+  film: { a: [0.93, 0.86], b: [0.93, 0.86], line: "Use the numbers to change floor." },
+  work: { a: [0.93, 0.32], b: [0.93, 0.7], line: "These sites are all live. Click one to open it." },
+  stack: { a: [0.08, 0.64], b: [0.08, 0.8], line: "Hover a key to see what it is." },
+  experience: { a: [0.93, 0.34], b: [0.93, 0.7], line: "His jobs and internships." },
+  recognition: { a: [0.07, 0.38], b: [0.07, 0.7], line: "Awards and certificates." },
+  about: { a: [0.93, 0.32], b: [0.93, 0.66], line: "A bit about him." },
+  contact: { a: [0.86, 0.4], b: [0.84, 0.56], line: "Email works best." },
 };
 
 const PAGE_LINES: Record<string, string> = {
-  "/work": "Every project here runs somewhere real.",
+  "/work": "Click a project to open it.",
   "/experience": "Where Abhinav has worked, and what he did there.",
-  "/skills": "The tools he reaches for, layer by layer.",
-  "/achievements": "Hackathons, awards, and the proof.",
+  "/skills": "The tools he uses.",
+  "/achievements": "Awards and hackathons.",
   "/certifications": "Certificates, with links to verify them.",
-  "/education": "Where the fundamentals came from.",
+  "/education": "Where he studies.",
   "/about": "A bit more about Abhinav.",
   "/contact": "Email is the fastest way to reach him.",
 };

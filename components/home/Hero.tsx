@@ -57,7 +57,7 @@ export function Hero() {
           {profile.role}
         </p>
         <p className="mt-3 animate-rise text-pretty text-base leading-relaxed text-on-stage/80 [animation-delay:680ms] xl:text-lg">
-          I build web products, then run them on Linux and AWS. Right now I lead development at LifeHerba.
+          Lead developer at LifeHerba. Previously a TechOps intern at Paytm.
         </p>
       </div>
 

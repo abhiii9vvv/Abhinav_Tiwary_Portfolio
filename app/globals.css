@@ -601,6 +601,12 @@ html.lenis body {
 .film {
   --head: 4rem;
   height: 720vh;
+  /* The film is shot at dusk, so the stage stays dark in both themes. */
+  --bg: 7 10 18;
+  --surface: 24 28 40;
+  --ink: 238 240 246;
+  --accent-ink: 255 138 92;
+  color: rgb(var(--ink));
   background: rgb(var(--bg));
 }
 .film-stage {
@@ -622,22 +628,17 @@ html.lenis body {
   width: 100%;
   height: 100%;
   opacity: 0;
-  cursor: grab;
-  touch-action: pan-y;
   transition: opacity 0.9s ease;
 }
 .film[data-status="ready"] canvas {
   opacity: 1;
-}
-.film canvas[data-drag="on"] {
-  cursor: grabbing;
 }
 /* Keeps the captions readable over the set. */
 .film-scrim {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to top, rgb(var(--bg)) 11rem, rgb(var(--bg) / 0.85) 16rem, transparent 24rem);
+  background: linear-gradient(to top, rgb(var(--bg)) 34.5%, rgb(var(--bg) / 0.8) calc(34.5% + 3rem), transparent calc(34.5% + 11rem));
 }
 .film-shots {
   position: absolute;
@@ -740,13 +741,13 @@ html.lenis body {
   background: rgb(var(--accent));
   color: #0f1c42;
 }
-/* Same query as SIDE in Film.tsx, which frames the camera to match. */
+/* Same query as SIDE in Film.tsx, which crops the picture to match. */
 @media (min-width: 640px) and (min-aspect-ratio: 23/20) {
   .film {
     --pad: 1rem;
   }
   .film-scrim {
-    background: linear-gradient(to right, rgb(var(--bg) / 0.94) 8%, rgb(var(--bg) / 0.7) 26%, transparent 46%);
+    background: linear-gradient(to right, rgb(var(--bg) / 0.92) 6%, rgb(var(--bg) / 0.62) 26%, transparent 46%);
   }
   .film-shots {
     inset: 0 auto 0 var(--pad);
@@ -807,7 +808,7 @@ html.lenis body {
     height: 2.1rem;
   }
 }
-/* No WebGL: the captions become an ordinary list. */
+/* Frames failed to load: the captions become an ordinary list. */
 .film[data-status="off"] {
   height: auto;
 }

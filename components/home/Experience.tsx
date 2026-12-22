@@ -6,7 +6,7 @@ export function Experience() {
   return (
     <section id="experience" className="py-24 sm:py-32">
       <Container>
-        <SectionHead title="Where I've worked" />
+        <SectionHead title="Experience" />
         <ol className="mt-14 space-y-16 lg:mt-20 lg:space-y-20">
           {experience.map((e) => (
             <li key={e.org} data-reveal className="role grid gap-x-12 gap-y-5 lg:grid-cols-[1.35fr_1fr]">

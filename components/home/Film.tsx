@@ -2,9 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
-import type { Film as FilmScene } from "@/lib/film-scene";
 import { filmShots } from "@/content/film";
-import { currentTheme } from "@/lib/theme";
+import { LAST_FRAME, STEPS, frameAt, frameUrl, loadOrder } from "@/lib/film-frames";
 import { ArrowRightIcon } from "@/components/icons/ui";
 
 export const PLAY_FILM = "play-film";
@@ -15,16 +14,15 @@ const SIDE = "(min-width: 640px) and (min-aspect-ratio: 23/20)";
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 
 /**
- * A scroll-driven 3D film. The section is several screens tall with a pinned
- * stage inside; scroll position is the playhead. Three.js loads after the page
- * is idle and renders only while the stage is on screen. Without WebGL or
- * JavaScript the captions fall back to an ordinary list.
+ * A scroll-driven film. The section is several screens tall with a pinned
+ * stage inside; scroll position is the playhead. The frames were path-traced
+ * in Blender and are drawn to a canvas, blending neighbours so slow scrolling
+ * stays smooth. Without JavaScript the captions become an ordinary list.
  */
 export function Film() {
   const section = useRef<HTMLElement>(null);
   const stage = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null);
-  const film = useRef<FilmScene | null>(null);
   const glide = useRef(0);
   const [shot, setShot] = useState(0);
   const [status, setStatus] = useState<"loading" | "ready" | "off">("loading");
@@ -108,151 +106,146 @@ export function Film() {
     const el = stage.current!;
     const root = section.current!;
     const cv = canvas.current!;
+    const g = cv.getContext("2d")!;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
-    const dark = window.matchMedia("(prefers-color-scheme: dark)");
+    const side = window.matchMedia(SIDE);
+    const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
+    const frames: (HTMLImageElement | undefined)[] = [];
     let disposed = false;
-    let teardown = () => {};
+    let raf = 0;
+    let last = 0;
+    let pos = -1;
+    let drawn = "";
+    let index = 0;
+    let px = 0;
+    let py = 0;
+    let mx = 0;
+    let my = 0;
 
-    const start = async () => {
-      const { createFilm } = await import("@/lib/film-scene");
-      const signFont = `${getComputedStyle(document.documentElement).getPropertyValue("--font-display") || "sans-serif"}, sans-serif`;
-      await document.fonts.load(`80px ${signFont}`, "ABHINAV TIWARY").catch(() => {});
-      if (disposed) return;
-
-      const light = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 768;
-      let scene: FilmScene;
-      try {
-        scene = createFilm(cv, { light, signFont, night: currentTheme() === "dark" });
-      } catch {
-        setStatus("off");
-        return;
+    const nearest = (i: number) => {
+      for (let d = 0; d <= LAST_FRAME; d++) {
+        if (frames[i - d]) return frames[i - d];
+        if (frames[i + d]) return frames[i + d];
       }
-      film.current = scene;
-      let ratio = Math.min(window.devicePixelRatio, light ? 1.5 : 1.75);
-      scene.setPixelRatio(ratio);
-      const resize = () => el.clientWidth && scene.resize(el.clientWidth, el.clientHeight, window.matchMedia(SIDE).matches);
-      const ro = new ResizeObserver(resize);
-      ro.observe(el);
-      resize();
-
-      const onTheme = () => scene.setNight(currentTheme() === "dark");
-      window.addEventListener("themechange", onTheme);
-      dark.addEventListener("change", onTheme);
-
-      // Dragging turns the building; letting go springs it back, except in the last shot.
-      let drag: { x: number; y: number; yaw: number; pitch: number; far: boolean } | null = null;
-      let yaw = 0;
-      let pitch = 0;
-      let px = 0;
-      let py = 0;
-      let index = 0;
-      const onDown = (e: PointerEvent) => {
-        if (e.pointerType === "mouse" && e.button !== 0) return;
-        drag = { x: e.clientX, y: e.clientY, yaw, pitch, far: false };
-      };
-      const onMove = (e: PointerEvent) => {
-        if (e.pointerType === "mouse") {
-          px = (e.clientX / window.innerWidth) * 2 - 1;
-          py = (e.clientY / window.innerHeight) * 2 - 1;
-        }
-        if (!drag) return;
-        const dx = e.clientX - drag.x;
-        const dy = e.clientY - drag.y;
-        if (!drag.far && Math.hypot(dx, dy) > 6) {
-          drag.far = true;
-          cv.setPointerCapture(e.pointerId);
-          cv.dataset.drag = "on";
-        }
-        if (!drag.far) return;
-        yaw = clamp(drag.yaw - dx * 0.005, -0.75, 0.75);
-        if (e.pointerType === "mouse") pitch = clamp(drag.pitch + dy * 0.003, -0.15, 0.5);
-      };
-      const onUp = (e: PointerEvent) => {
-        if (drag && !drag.far && e.type === "pointerup" && (index === 0 || index === LAST)) {
-          const r = cv.getBoundingClientRect();
-          const floor = scene.pick(e.clientX - r.left, e.clientY - r.top);
-          if (floor >= 0) moveTo(LAST - 1 - floor, 1600);
-        }
-        drag = null;
-        delete cv.dataset.drag;
-      };
-      cv.addEventListener("pointerdown", onDown);
-      window.addEventListener("pointermove", onMove, { passive: true });
-      window.addEventListener("pointerup", onUp);
-      window.addEventListener("pointercancel", onUp);
-
-      let raf = 0;
-      let last = 0;
-      let slow = 0;
-      const frame = (now: number) => {
-        raf = requestAnimationFrame(frame);
-        // The first frame's timestamp can predate the observer callback that set `last`.
-        const gap = Math.max(0, now - last);
-        last = now;
-        // Step the resolution down on machines that can't hold about 35 fps.
-        if (gap < 250) slow = gap > 28 ? slow + 1 : Math.max(0, slow - 0.5);
-        if (slow > 45 && ratio > 0.8) {
-          ratio = Math.max(0.8, ratio * 0.8);
-          scene.setPixelRatio(ratio);
-          resize();
-          slow = 0;
-        }
-        const r = root.getBoundingClientRect();
-        const p = clamp((parseFloat(getComputedStyle(el).top) - r.top) / (r.height - el.offsetHeight), 0, 1);
-        const at = clamp(Math.round(p * LAST), 0, LAST);
-        if (at !== index) {
-          index = at;
-          setShot(at);
-        }
-        if (!drag && index !== LAST) {
-          yaw *= 0.94;
-          pitch *= 0.94;
-        }
-        const still = reduced.matches;
-        scene.setProgress(p, still);
-        scene.setLook(yaw + (still ? 0 : px * 0.07), pitch + (still ? 0 : py * 0.03));
-        scene.tick(Math.min(gap / 1000, 0.05), still);
-      };
-      const vis = new IntersectionObserver(([entry]) => {
-        cancelAnimationFrame(raf);
-        if (!entry.isIntersecting) return;
-        last = performance.now();
-        raf = requestAnimationFrame(frame);
-      });
-      vis.observe(el);
-      setStatus("ready");
-
-      teardown = () => {
-        cancelAnimationFrame(raf);
-        vis.disconnect();
-        ro.disconnect();
-        window.removeEventListener("themechange", onTheme);
-        dark.removeEventListener("change", onTheme);
-        cv.removeEventListener("pointerdown", onDown);
-        window.removeEventListener("pointermove", onMove);
-        window.removeEventListener("pointerup", onUp);
-        window.removeEventListener("pointercancel", onUp);
-        scene.dispose();
-        film.current = null;
-      };
     };
 
-    const ric = typeof window.requestIdleCallback === "function";
-    const idle = ric ? window.requestIdleCallback(() => start(), { timeout: 1500 }) : window.setTimeout(start, 400);
+    // Beside the captions the frame covers the stage. On upright screens it fills
+    // the upper part, cropped around the building, with the captions underneath.
+    const draw = (img: HTMLImageElement, alpha: number, zoom: number) => {
+      const w = cv.width;
+      const h = side.matches ? cv.height : cv.height * 0.66;
+      const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * zoom;
+      const iw = img.naturalWidth * scale;
+      const ih = img.naturalHeight * scale;
+      const centre = side.matches ? 0.5 : 0.65;
+      const x = Math.min(0, Math.max(w - iw, w / 2 - iw * centre)) - mx * (iw - w) * 0.25;
+      g.globalAlpha = alpha;
+      g.drawImage(img, Math.min(0, Math.max(w - iw, x)), (h - ih) * (0.5 + my * 0.5), iw, ih);
+    };
+
+    const resize = () => {
+      const r = Math.min(window.devicePixelRatio, 2);
+      cv.width = Math.round(el.clientWidth * r);
+      cv.height = Math.round(el.clientHeight * r);
+      drawn = "";
+    };
+    const ro = new ResizeObserver(resize);
+    ro.observe(el);
+    resize();
+
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return;
+      px = (e.clientX / window.innerWidth) * 2 - 1;
+      py = (e.clientY / window.innerHeight) * 2 - 1;
+    };
+    window.addEventListener("pointermove", onMove, { passive: true });
+
+    const frame = (now: number) => {
+      raf = requestAnimationFrame(frame);
+      const dt = Math.min(0.05, Math.max(0, now - last) / 1000);
+      last = now;
+      const r = root.getBoundingClientRect();
+      const p = clamp((parseFloat(getComputedStyle(el).top) - r.top) / (r.height - el.offsetHeight), 0, 1);
+      const goal = p * LAST;
+      const at = clamp(Math.round(goal), 0, LAST);
+      if (at !== index) {
+        index = at;
+        setShot(at);
+      }
+      const still = reduced.matches;
+      if (still) pos = at;
+      else pos = pos < 0 ? goal : pos + (goal - pos) * (1 - Math.exp(-9 * dt));
+      mx += ((still ? 0 : px) - mx) * (1 - Math.exp(-4 * dt));
+      my += ((still ? 0 : py) - my) * (1 - Math.exp(-4 * dt));
+
+      const at2 = frameAt(pos);
+      const i = Math.min(LAST_FRAME, Math.floor(at2 + 0.0001));
+      const mix = at2 - i;
+      const a = nearest(i);
+      if (!a) return;
+      const b = mix > 0.02 ? frames[i + 1] : undefined;
+      const key = `${a.src}|${b ? mix.toFixed(2) : ""}|${mx.toFixed(3)}|${my.toFixed(3)}`;
+      if (key === drawn) return;
+      drawn = key;
+      if (!side.matches) g.clearRect(0, 0, cv.width, cv.height);
+      draw(a, 1, still ? 1 : 1.035);
+      if (b && a === frames[i]) draw(b, mix, still ? 1 : 1.035);
+    };
+    const vis = new IntersectionObserver(([entry]) => {
+      cancelAnimationFrame(raf);
+      if (!entry.isIntersecting) return;
+      last = performance.now();
+      raf = requestAnimationFrame(frame);
+    });
+    vis.observe(el);
+
+    // Six at a time, coarse to fine. Reduced motion and data saver get the shots only.
+    const queue = loadOrder().filter((i) => !(saveData || reduced.matches) || i % STEPS === 0);
+    let failed = 0;
+    const next = (): void => {
+      const i = queue.shift();
+      if (i === undefined || disposed) return;
+      const img = new Image();
+      img.src = frameUrl(i);
+      img
+        .decode()
+        .then(() => {
+          if (disposed) return;
+          frames[i] = img;
+          drawn = "";
+          if (i === 0) setStatus("ready");
+        })
+        .catch(() => {
+          if (++failed > 6 && !frames.some(Boolean)) setStatus("off");
+        })
+        .finally(next);
+    };
+    const begin = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        begin.disconnect();
+        for (let k = 0; k < 6; k++) next();
+      },
+      { rootMargin: "1200px 0px" },
+    );
+    begin.observe(el);
+
     return () => {
       disposed = true;
-      if (ric) window.cancelIdleCallback(idle);
-      else window.clearTimeout(idle);
-      teardown();
+      cancelAnimationFrame(raf);
+      vis.disconnect();
+      begin.disconnect();
+      ro.disconnect();
+      window.removeEventListener("pointermove", onMove);
     };
-  }, [moveTo]);
+  }, []);
 
   return (
     <section
       ref={section}
       id="film"
       tabIndex={-1}
-      aria-label="How one booking runs through what I build"
+      aria-label="LifeHerba, part by part"
       data-status={status}
       className="film relative outline-none"
     >
@@ -270,7 +263,7 @@ export function Film() {
               <li key={s.id} className="film-shot" data-on={i === shot}>
                 {s.floor && (
                   <p className="mb-3 font-semibold text-accent-ink">
-                    Floor {s.floor}, {s.label.toLowerCase() === "api" ? "API" : s.label.toLowerCase()}
+                    Floor {s.floor}, {s.label === "API" ? "API" : s.label.toLowerCase()}
                   </p>
                 )}
                 <Title className="wide text-balance text-3xl sm:text-4xl xl:text-5xl">{s.title}</Title>
@@ -282,7 +275,7 @@ export function Film() {
                     data-press
                     className="group pointer-events-auto mt-6 inline-flex items-center gap-3 bg-accent px-6 py-4 font-semibold text-[#0f1c42] transition-colors hover:bg-ink hover:text-bg"
                   >
-                    See the projects
+                    All projects
                     <ArrowRightIcon className="h-5 w-5 transition-transform group-hover:translate-x-1" />
                   </Link>
                 )}

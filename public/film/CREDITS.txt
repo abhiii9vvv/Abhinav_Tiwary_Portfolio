@@ -1,0 +1,19 @@
+3D models used in the film, from the Khronos glTF Sample Assets collection
+https://github.com/KhronosGroup/glTF-Sample-Assets
+Models were scaled and re-lit, and the cars were repainted.
+
+CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)
+  Sheen Wood Leather Sofa      Eric Chadwick, from an original by Fran Calvente (CC0)
+  Diffuse Transmission Plant   Eric Chadwick, from an original by Rico Cilliers (CC0)
+  Anisotropy Barn Lamp         Eric Chadwick
+  Specular Silk Pouf           Eric Chadwick
+  Car Concept                  Eric Chadwick, (c) 2024 Darmstadt Graphics Group GmbH
+
+CC0 1.0
+  Sheen Chair                  Eric Chadwick
+  Glass Vase Flowers           Eric Chadwick, Rico Cilliers
+  Diffuse Transmission Teacup  Poly Haven, Eric Chadwick
+  Boom Box                     Microsoft
+  Antique Camera               Maximillian Kamps (UX3D)
+
+Everything else was modelled for this site in Blender.

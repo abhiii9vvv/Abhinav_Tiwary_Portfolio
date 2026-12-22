@@ -20,7 +20,7 @@ export function About() {
 
       <div className="flex flex-col justify-center bg-sunken px-4 py-20 sm:px-8 lg:px-16 lg:py-24 xl:px-24">
         <h2 data-reveal className="wide text-balance text-4xl sm:text-5xl xl:text-6xl">
-          I learn by shipping
+          About
         </h2>
         <div className="mt-8 max-w-xl space-y-5 text-pretty text-lg leading-relaxed">
           {profile.aboutParagraphs.slice(1).map((p) => (

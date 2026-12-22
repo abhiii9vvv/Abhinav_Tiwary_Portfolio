@@ -21,10 +21,10 @@ export function Contact() {
 
       <div className="relative px-4 pb-10 pt-20 sm:px-8 lg:max-w-[62vw] lg:px-12 lg:py-28">
         <h2 data-reveal className="wide text-4xl sm:text-5xl lg:text-6xl">
-          Get in touch
+          Contact
         </h2>
         <p data-reveal className="mt-6 max-w-xl text-pretty text-lg lg:max-w-[min(36rem,44vw)] leading-relaxed text-on-stage/85 sm:text-xl">
-          Questions about a project, an idea to build together, or just a hello. Email is the fastest way to reach me.
+          I reply fastest by email.
         </p>
 
         <div data-reveal className="mt-12 flex flex-wrap items-center gap-x-8 gap-y-6">

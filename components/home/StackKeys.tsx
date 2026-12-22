@@ -353,9 +353,9 @@ export function StackKeys({ rows }: { rows: KeyRow[] }) {
     <>
       <div className="flex flex-wrap items-end justify-between gap-x-12 gap-y-8">
         <div>
-          <h2 className="wide max-w-[14ch] text-4xl sm:text-5xl xl:text-6xl">Every layer of the stack</h2>
+          <h2 className="wide max-w-[14ch] text-4xl sm:text-5xl xl:text-6xl">Tools I use</h2>
           <p className="mt-5 max-w-[34rem] text-pretty text-lg leading-relaxed text-on-stage/75">
-            Interface, API, data, cloud and the Linux box underneath. I have shipped work at each one.
+            Grouped by where they sit in a project. Hover a key, or type its first letter.
           </p>
         </div>
         <p aria-hidden="true" className="min-w-[16rem] sm:text-right">

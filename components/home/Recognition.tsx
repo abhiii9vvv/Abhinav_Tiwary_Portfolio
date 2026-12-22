@@ -23,7 +23,7 @@ export function Recognition() {
   return (
     <section id="recognition" className="py-24 sm:py-32">
       <Container>
-        <SectionHead title="Prizes, practice, certificates" />
+        <SectionHead title="Awards and certificates" />
 
         <div className="mt-14 grid gap-5 lg:grid-cols-12 lg:grid-rows-[auto_auto]">
           <article data-reveal style={{ "--spot": "#ffffff" } as React.CSSProperties} className="spot flex flex-col justify-between gap-16 bg-accent p-6 text-[#0f1c42] sm:p-10 lg:col-span-7 lg:row-span-2">

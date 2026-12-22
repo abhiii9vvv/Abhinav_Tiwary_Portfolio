@@ -113,7 +113,7 @@ export function Work() {
   return (
     <section id="work" className="py-24 sm:py-32">
       <Container>
-        <SectionHead title="Live sites and products" />
+        <SectionHead title="Projects" />
 
         <ol className="mt-12 grid gap-x-10 gap-y-20 lg:mt-16 lg:grid-cols-12 lg:gap-y-28">
           {plates.map((plate, i) => (
@@ -123,7 +123,7 @@ export function Work() {
 
         <div className="mt-28 bg-sunken px-5 py-10 sm:px-10 sm:py-14">
           <h3 data-reveal className="wide text-3xl sm:text-4xl">
-            Smaller builds
+            Smaller projects
           </h3>
           <ul className="mt-10 grid gap-x-16 gap-y-10 md:grid-cols-2">
             {strongProjects.map((p) => (

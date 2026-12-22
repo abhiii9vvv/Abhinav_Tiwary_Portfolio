@@ -15,10 +15,10 @@ export const profile = {
   about:
     "I build software and run it: web platforms, backend systems, cloud infrastructure on Linux, and the day-to-day operations that keep them healthy.",
   aboutParagraphs: [
-    "I'm an engineer who learns by shipping, and by keeping what I ship alive.",
+    "I'm a full-stack and cloud engineer in Delhi NCR.",
     "At Paytm I worked on the operations side: system monitoring, technical operations, and support for the teams that depend on those systems.",
     "On my own projects I cover the rest of the path: React and Node.js apps, PostgreSQL and Redis, Docker, and deploys to AWS and Linux servers.",
-    "I'd rather have something working in production than a perfect plan for it.",
+    "I'm in the final year of a B.Tech in Computer Science at Sharda University.",
   ],
   photo: "/images/abhinav-tiwary.jpg",
   halftonePortrait: "/images/portrait-halftone.webp",
