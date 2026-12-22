@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { filmShots } from "@/content/film";
-import { LAST_FRAME, STEPS, frameAt, frameUrl, loadOrder } from "@/lib/film-frames";
+import { DAY_FILM, LAST_FRAME, STEPS, frameAt, frameUrl, loadOrder } from "@/lib/film-frames";
+import { currentTheme, type Theme } from "@/lib/theme";
 import { ArrowRightIcon } from "@/components/icons/ui";
 
 export const PLAY_FILM = "play-film";
@@ -109,7 +110,11 @@ export function Film() {
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
     const side = window.matchMedia(SIDE);
     const saveData = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData;
-    const frames: (HTMLImageElement | undefined)[] = [];
+    const scheme = window.matchMedia("(prefers-color-scheme: dark)");
+    // Day frames for the light theme, dusk frames for the dark one.
+    const sets: Record<Theme, (HTMLImageElement | undefined)[]> = { light: [], dark: [] };
+    const pick = (): Theme => (DAY_FILM ? currentTheme() : "dark");
+    let theme = pick();
     let disposed = false;
     let raf = 0;
     let last = 0;
@@ -122,6 +127,7 @@ export function Film() {
     let my = 0;
 
     const nearest = (i: number) => {
+      const frames = sets[theme];
       for (let d = 0; d <= LAST_FRAME; d++) {
         if (frames[i - d]) return frames[i - d];
         if (frames[i + d]) return frames[i + d];
@@ -193,31 +199,56 @@ export function Film() {
     vis.observe(el);
 
     // Six at a time, coarse to fine. Reduced motion and data saver get the shots only.
-    const queue = loadOrder().filter((i) => !(saveData || reduced.matches) || i % STEPS === 0);
+    // Only the current theme's frames load; switching starts on the other set.
+    const order = loadOrder().filter((i) => !(saveData || reduced.matches) || i % STEPS === 0);
+    const queues: Record<Theme, number[]> = { light: [...order], dark: [...order] };
     let failed = 0;
+    let busy = 0;
+    let begun = false;
     const next = (): void => {
-      const i = queue.shift();
-      if (i === undefined || disposed) return;
+      if (disposed || busy >= 6) return;
+      const t = theme;
+      const i = queues[t].shift();
+      if (i === undefined) return;
+      busy++;
       const img = new Image();
-      img.src = frameUrl(i);
+      img.src = frameUrl(i, t);
       img
         .decode()
         .then(() => {
           if (disposed) return;
-          frames[i] = img;
+          sets[t][i] = img;
           drawn = "";
-          if (i === 0) setStatus("ready");
+          setStatus("ready");
         })
         .catch(() => {
-          if (++failed > 6 && !frames.some(Boolean)) setStatus("off");
+          if (++failed > 6 && !sets.light.some(Boolean) && !sets.dark.some(Boolean)) setStatus("off");
         })
-        .finally(next);
+        .finally(() => {
+          busy--;
+          next();
+        });
     };
+    const fill = () => {
+      for (let k = 0; k < 6; k++) next();
+    };
+    const onTheme = () => {
+      const t = pick();
+      if (t === theme) return;
+      theme = t;
+      drawn = "";
+      const here = queues[t].indexOf(index * STEPS);
+      if (here > 0) queues[t].unshift(...queues[t].splice(here, 1));
+      if (begun) fill();
+    };
+    window.addEventListener("themechange", onTheme);
+    scheme.addEventListener("change", onTheme);
     const begin = new IntersectionObserver(
       ([entry]) => {
         if (!entry.isIntersecting) return;
         begin.disconnect();
-        for (let k = 0; k < 6; k++) next();
+        begun = true;
+        fill();
       },
       { rootMargin: "1200px 0px" },
     );
@@ -230,6 +261,8 @@ export function Film() {
       begin.disconnect();
       ro.disconnect();
       window.removeEventListener("pointermove", onMove);
+      window.removeEventListener("themechange", onTheme);
+      scheme.removeEventListener("change", onTheme);
     };
   }, []);
 
@@ -240,6 +273,7 @@ export function Film() {
       tabIndex={-1}
       aria-label="LifeHerba, part by part"
       data-status={status}
+      data-day={DAY_FILM}
       className="film relative outline-none"
     >
       <noscript>

@@ -601,13 +601,24 @@ html.lenis body {
 .film {
   --head: 4rem;
   height: 720vh;
-  /* The film is shot at dusk, so the stage stays dark in both themes. */
+  color: rgb(var(--ink));
+  background: rgb(var(--bg));
+}
+/* The dark theme shows the dusk render, which needs a darker stage than the page. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .film {
+    --bg: 7 10 18;
+    --surface: 24 28 40;
+    --ink: 238 240 246;
+    --accent-ink: 255 138 92;
+  }
+}
+:root[data-theme="dark"] .film,
+.film[data-day="false"] {
   --bg: 7 10 18;
   --surface: 24 28 40;
   --ink: 238 240 246;
   --accent-ink: 255 138 92;
-  color: rgb(var(--ink));
-  background: rgb(var(--bg));
 }
 .film-stage {
   position: sticky;
@@ -744,6 +755,11 @@ html.lenis body {
 /* Same query as SIDE in Film.tsx, which crops the picture to match. */
 @media (min-width: 640px) and (min-aspect-ratio: 23/20) {
   .film {
+    /* Captions sit on the picture here, so they stay light on a dark fade by day too. */
+    --bg: 7 10 18;
+    --surface: 24 28 40;
+    --ink: 238 240 246;
+    --accent-ink: 255 138 92;
     --pad: 1rem;
   }
   .film-scrim {
