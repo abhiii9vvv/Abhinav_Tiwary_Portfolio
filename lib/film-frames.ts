@@ -6,8 +6,8 @@
  */
 import type { Theme } from "@/lib/theme";
 
-/** Off until the daytime frames are in public/film/day; the light theme shows dusk meanwhile. */
-export const DAY_FILM = false;
+/** The light theme plays the daytime set. Set to false to show dusk in both themes. */
+export const DAY_FILM = true;
 export const SHOTS = 7;
 export const STEPS = 30;
 export const LAST_FRAME = (SHOTS - 1) * STEPS;

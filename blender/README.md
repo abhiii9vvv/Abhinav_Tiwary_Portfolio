@@ -17,6 +17,7 @@ bash encode.sh full ../public/film    # needs ffmpeg
 ```
 
 Set `FILM=day` to light the same set for daytime; those frames go to `full-day/`.
+Encode them with `bash encode.sh full-day ../public/film/day`.
 
 - `lib.py`: materials and modelling helpers
 - `stage.py`: the rooms, roof, street and tube
