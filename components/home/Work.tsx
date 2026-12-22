@@ -83,11 +83,12 @@ function ProjectPlate({ plate, index }: { plate: Plate; index: number }) {
           </div>
         </a>
         <div className={`mt-6 ${lead ? "grid gap-4 lg:grid-cols-[1fr_1fr] lg:gap-12" : ""}`}>
-          <div className="flex items-center gap-4 sm:gap-5">
+          {/* Names are one long word, so they scale with this row: (row - logo - gap) / width in em. */}
+          <div className="flex items-center gap-4 [container-type:inline-size] sm:gap-5">
             <span className={`relative shrink-0 ${lead ? "h-16 w-16 lg:h-24 lg:w-24" : "h-12 w-12 lg:h-16 lg:w-16"}`}>
               <Image src={`/brand-icons/${plate.logo}`} alt="" fill sizes="96px" className="object-contain" />
             </span>
-            <h3 className={`poster uppercase ${lead ? "text-6xl sm:text-7xl lg:text-9xl" : "text-5xl lg:text-7xl"}`}>{p.name}</h3>
+            <h3 className={`poster uppercase ${lead ? "sm:leading-none" : "lg:leading-none"} ${lead ? "text-[length:min(3.75rem,calc((100cqi-5.25rem)/4.75))] sm:text-[length:min(4.5rem,calc((100cqi-5.25rem)/4.75))] lg:text-[length:min(8rem,calc((100cqi-7.25rem)/4.75))]" : "text-[length:min(3rem,calc((100cqi-4.25rem)/6.3))] lg:text-[length:min(4.5rem,calc((100cqi-5.25rem)/6.3))]"}`}>{p.name}</h3>
           </div>
           <div className={lead ? "lg:pt-2" : "mt-4"}>
             <p className="max-w-lg text-pretty text-lg leading-snug">{p.summary}</p>

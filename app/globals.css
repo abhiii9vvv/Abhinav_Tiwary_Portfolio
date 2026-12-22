@@ -59,6 +59,8 @@
 }
 
 html {
+  /* Without this, body's clip moves to the viewport and phones can still zoom out past the page edge. */
+  overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   /* Reserve the scrollbar track so locking scroll for a modal doesn't shift the page. */

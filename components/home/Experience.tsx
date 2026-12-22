@@ -12,7 +12,7 @@ export function Experience() {
             <li key={e.org} data-reveal className="role grid gap-x-12 gap-y-5 lg:grid-cols-[1.35fr_1fr]">
               <div className="flex items-center gap-5 self-start sm:gap-7">
                 <OrgLogo org={e.org} className="h-14 w-14 sm:h-[4.5rem] sm:w-[4.5rem]" />
-                <h3 className={`org text-balance text-4xl leading-[0.95] sm:text-6xl ${e.current ? "text-accent-ink" : ""}`}>
+                <h3 className={`org text-balance text-[length:min(2.25rem,10vw)] leading-[0.95] sm:text-6xl ${e.current ? "text-accent-ink" : ""}`}>
                   {e.org}
                 </h3>
               </div>
