@@ -417,6 +417,7 @@ def roof():
         cyl(.04,.05,.9,(4,.45,-1.6),steelV,n=24); lathe(tuple((r,r*r*.45) for r in(.0,.1,.2,.3,.4,.5,.6))+((.6,.17),),(4,.95,-1.6),white)
 # ===== street and city
 def city():
+    if DAY: lib.LK=0  # street lamps are off
     wet=M('wet'); v=wet.coords(world=True); a=wet.noise(v,.8,7,.62,.3); g=wet.noise(v,42,8,.7); pud=wet.ramp(a,[(.33,g3(0)),(.43,g3(1))])
     wet.l(wet.ramp(a,[(.4,srgb(0x15171b)),(.65,srgb(0x34363a))]),wet.b.inputs['Base Color']); wet.l(wet.rng(pud,.06,.5),wet.b.inputs['Roughness']); b=wet.n('ShaderNodeBump'); wet.l(wet.rng(pud,.0,.5),b.inputs['Strength']); b.inputs['Distance'].default_value=.02; wet.l(g,b.inputs['Height']); wet.l(b.outputs[0],wet.b.inputs['Normal'])
     box((500,.1,500),(0,-.42,0),wet.m,0); 
@@ -428,7 +429,7 @@ def city():
     # skyline with lit facades
     rr=random.Random(11); fm=[]
     for n_,(nx,ny) in(('fac1.png',(16,24)),('fac2.png',(10,24)),('fac3.png',(24,24))):
-        m=M('f'+n_); i=m.n('ShaderNodeTexImage'); i.image=D.images.load(T+n_[:4]+'e.png'); m.l(i.outputs[0],m.b.inputs['Emission Color']); i2=m.n('ShaderNodeTexImage'); i2.image=D.images.load(T+n_[:4]+'c.png'); m.l(i2.outputs[0],m.b.inputs['Base Color']); m.bump(i2.outputs[0],.5,.12); m.set(Emission_Strength=2.6,Roughness=.5); cd=m.n('ShaderNodeCameraData'); hz=m.n('ShaderNodeEmission'); hz.inputs[0].default_value=srgb(0x5a628a); hz.inputs[1].default_value=.42; mx=m.n('ShaderNodeMixShader'); m.l(m.rng(cd.outputs['View Distance'],0,.86,60,360),mx.inputs[0]); m.l(m.b.outputs[0],mx.inputs[1]); m.l(hz.outputs[0],mx.inputs[2]); m.l(mx.outputs[0],m.o.inputs[0]); fm.append((m.m,nx,ny))
+        m=M('f'+n_); i=m.n('ShaderNodeTexImage'); i.image=D.images.load(T+n_[:4]+'e.png'); m.l(i.outputs[0],m.b.inputs['Emission Color']); i2=m.n('ShaderNodeTexImage'); i2.image=D.images.load(T+n_[:4]+'c.png'); m.l(i2.outputs[0],m.b.inputs['Base Color']); m.bump(i2.outputs[0],.5,.12); m.set(Emission_Strength=0 if DAY else 2.6,Roughness=.5); cd=m.n('ShaderNodeCameraData'); hz=m.n('ShaderNodeEmission'); hz.inputs[0].default_value=srgb(0xb4cbe4 if DAY else 0x5a628a); hz.inputs[1].default_value=2.2 if DAY else .42; mx=m.n('ShaderNodeMixShader'); m.l(m.rng(cd.outputs['View Distance'],0,.86,60,360),mx.inputs[0]); m.l(m.b.outputs[0],mx.inputs[1]); m.l(hz.outputs[0],mx.inputs[2]); m.l(mx.outputs[0],m.o.inputs[0]); fm.append((m.m,nx,ny))
     stone=[concrete('st%d'%q,*c) for q,c in enumerate(((0x4a423a,0x6d6257),(0x3a3e47,0x5a6070),(0x574a3e,0x7a6a5a)))]
     def bld(x,z,w,h_,d,k):
         m,nx,ny=fm[k]; me=D.meshes.new('b'); a,b_=w/2,d/2; vs=[(-a,-b_,0),(a,-b_,0),(a,b_,0),(-a,b_,0),(-a,-b_,h_),(a,-b_,h_),(a,b_,h_),(-a,b_,h_)]; fs=[(0,1,5,4),(1,2,6,5),(2,3,7,6),(3,0,4,7),(4,5,6,7)]
@@ -505,7 +506,18 @@ def city():
         for d in(cu,me): put(d,(x,-.15,z),(0,i*1.3,0),(s_,s_,s_))
         for a in(-.62,.62): box((1.32,.45,.08),(x,.02,z+a),iron,.006); box((.08,.45,1.32),(x+a,.02,z),iron,.006)
         box((1.16,.05,1.16),(x,.17,z),paintc(0x1f1610),.01); spot((x+.4,.25,z+.45),(x,3.2,z),110,0xffc98a,70)
+def day_world():
+    w=D.worlds.new('w'); SC.world=w; w.use_nodes=True; t=w.node_tree; t.nodes.clear(); N=t.nodes.new; o=N('ShaderNodeOutputWorld'); bg=N('ShaderNodeBackground'); t.links.new(bg.outputs[0],o.inputs[0])
+    tc=N('ShaderNodeTexCoord'); sx=N('ShaderNodeSeparateXYZ'); t.links.new(tc.outputs['Generated'],sx.inputs[0]); r=N('ShaderNodeValToRGB'); e=r.color_ramp.elements
+    for p,c in((0,0xcfe2f4),(.08,0x9cc4ec),(.3,0x5596dc),(1,0x2a66b4)): el=e.new(p) if p not in(0,1) else e[0 if p==0 else -1]; el.color=srgb(c)
+    t.links.new(sx.outputs[2],r.inputs[0]); mp=N('ShaderNodeMapping'); mp.inputs['Scale'].default_value=(1.3,1.3,4.5); t.links.new(tc.outputs['Generated'],mp.inputs[0])
+    n=N('ShaderNodeTexNoise'); n.inputs['Scale'].default_value=2.4; n.inputs['Detail'].default_value=12; n.inputs['Roughness'].default_value=.58; t.links.new(mp.outputs[0],n.inputs['Vector'])
+    cr=N('ShaderNodeValToRGB'); cr.color_ramp.elements[0].position=.5; cr.color_ramp.elements[1].position=.72; cr.color_ramp.elements[1].color=(.9,.9,.9,1); t.links.new(n.outputs[0],cr.inputs[0])
+    mx=N('ShaderNodeMix'); mx.data_type='RGBA'; t.links.new(cr.outputs[0],mx.inputs[0]); t.links.new(r.outputs[0],mx.inputs[6]); mx.inputs[7].default_value=(1,.985,.96,1); t.links.new(mx.outputs[2],bg.inputs[0]); bg.inputs[1].default_value=2.4
+    l=D.lights.new('sun','SUN'); l.energy=24; l.color=srgb(0xffefd8)[:3]; l.angle=.01; ob=D.objects.new('sun',l); COL.objects.link(ob)
+    ob.rotation_euler=(-Vector((.95,-.8,.8))).to_track_quat('-Z','Y').to_euler()  # from the front right, into the open rooms
 def world():
+    if DAY: return day_world()
     w=D.worlds.new('w'); SC.world=w; w.use_nodes=True; t=w.node_tree; t.nodes.clear(); o=t.nodes.new('ShaderNodeOutputWorld'); bg=t.nodes.new('ShaderNodeBackground'); t.links.new(bg.outputs[0],o.inputs[0])
     tc=t.nodes.new('ShaderNodeTexCoord'); sx=t.nodes.new('ShaderNodeSeparateXYZ'); t.links.new(tc.outputs['Generated'],sx.inputs[0]); r=t.nodes.new('ShaderNodeValToRGB'); e=r.color_ramp.elements
     for p,c in((.0,0xb0683f),(.05,0x9a6a66),(.14,0x4a5a86),(.35,0x1d3264),(1,0x0a1534)):
@@ -556,4 +568,5 @@ def build(only=None):
     world(); shell()
     for n_,f in dict(studio=studio,api=api,calls=calls,cloud=cloud,ops=ops,roof=roof,city=city).items():
         if only is None or n_ in only: part(n_,f)
+    for o in [o for o in D.objects if o.type=='LIGHT' and o.data.energy==0]: D.objects.remove(o)
     part('base',lambda:None); return tube()

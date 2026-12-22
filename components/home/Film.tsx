@@ -16,8 +16,7 @@ const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 /**
  * A scroll-driven film. The section is several screens tall with a pinned
  * stage inside; scroll position is the playhead. The frames were path-traced
- * in Blender and are drawn to a canvas, blending neighbours so slow scrolling
- * stays smooth. Without JavaScript the captions become an ordinary list.
+ * in Blender and are drawn to a canvas. Without JavaScript the captions become an ordinary list.
  */
 export function Film() {
   const section = useRef<HTMLElement>(null);
@@ -131,7 +130,7 @@ export function Film() {
 
     // Beside the captions the frame covers the stage. On upright screens it fills
     // the upper part, cropped around the building, with the captions underneath.
-    const draw = (img: HTMLImageElement, alpha: number, zoom: number) => {
+    const draw = (img: HTMLImageElement, zoom: number) => {
       const w = cv.width;
       const h = side.matches ? cv.height : cv.height * 0.66;
       const scale = Math.max(w / img.naturalWidth, h / img.naturalHeight) * zoom;
@@ -139,7 +138,6 @@ export function Film() {
       const ih = img.naturalHeight * scale;
       const centre = side.matches ? 0.5 : 0.65;
       const x = Math.min(0, Math.max(w - iw, w / 2 - iw * centre)) - mx * (iw - w) * 0.25;
-      g.globalAlpha = alpha;
       g.drawImage(img, Math.min(0, Math.max(w - iw, x)), (h - ih) * (0.5 + my * 0.5), iw, ih);
     };
 
@@ -178,18 +176,13 @@ export function Film() {
       mx += ((still ? 0 : px) - mx) * (1 - Math.exp(-4 * dt));
       my += ((still ? 0 : py) - my) * (1 - Math.exp(-4 * dt));
 
-      const at2 = frameAt(pos);
-      const i = Math.min(LAST_FRAME, Math.floor(at2 + 0.0001));
-      const mix = at2 - i;
-      const a = nearest(i);
-      if (!a) return;
-      const b = mix > 0.02 ? frames[i + 1] : undefined;
-      const key = `${a.src}|${b ? mix.toFixed(2) : ""}|${mx.toFixed(3)}|${my.toFixed(3)}`;
+      const img = nearest(Math.round(frameAt(pos)));
+      if (!img) return;
+      const key = `${img.src}|${mx.toFixed(3)}|${my.toFixed(3)}`;
       if (key === drawn) return;
       drawn = key;
       if (!side.matches) g.clearRect(0, 0, cv.width, cv.height);
-      draw(a, 1, still ? 1 : 1.035);
-      if (b && a === frames[i]) draw(b, mix, still ? 1 : 1.035);
+      draw(img, still ? 1 : 1.035);
     };
     const vis = new IntersectionObserver(([entry]) => {
       cancelAnimationFrame(raf);

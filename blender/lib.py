@@ -3,7 +3,7 @@ from mathutils import Vector, Matrix, Euler
 S=os.path.join(os.path.dirname(os.path.abspath(__file__)),''); T=S+'tex/'
 D=bpy.data; C=bpy.context
 bpy.ops.wm.read_factory_settings(use_empty=True)
-SC=C.scene; LK=2.8
+SC=C.scene; DAY=os.environ.get('FILM')=='day'; LK=3.2 if DAY else 2.8
 random.seed(3)
 def srgb(h):
     if isinstance(h,int): h=((h>>16&255)/255,(h>>8&255)/255,(h&255)/255)
@@ -197,10 +197,10 @@ def glb(name,pos,ry=0,size=1.,axis=2,k=None):
     e=D.objects.new(name,None); e.instance_type='COLLECTION'; e.instance_collection=col; COL.objects.link(e)
     e.matrix_world=ORG[-1]@Matrix.Translation(P(pos))@Matrix.Rotation(ry,4,'Z')@Matrix.Scale(k,4); return e
 def area(pos,size,power,col,rot=(0,0,0),shape='RECTANGLE',spread=math.pi):
-    l=D.lights.new('a','AREA'); l.shape=shape; l.size=size[0]; l.size_y=size[1]; l.energy=power*LK; l.color=srgb(col)[:3]; l.spread=spread
+    l=D.lights.new('a','AREA'); l.shape=shape; l.size=size[0]; l.size_y=size[1]; l.energy=power*globals()['LK']; l.color=srgb(col)[:3]; l.spread=spread
     o=put(l,pos,rot); o.visible_camera=False; return o
 def spot(pos,tgt,power,col,ang=50,blend=.6,r=.04):
-    l=D.lights.new('s','SPOT'); l.energy=power*LK; l.color=srgb(col)[:3]; l.spot_size=math.radians(ang); l.spot_blend=blend; l.shadow_soft_size=r
+    l=D.lights.new('s','SPOT'); l.energy=power*globals()['LK']; l.color=srgb(col)[:3]; l.spot_size=math.radians(ang); l.spot_blend=blend; l.shadow_soft_size=r
     o=D.objects.new('s',l); COL.objects.link(o); a=ORG[-1]@P(pos); b=ORG[-1]@P(tgt); o.location=a; o.rotation_euler=(b-a).to_track_quat('-Z','Y').to_euler(); return o
 def point(pos,power,col,r=.05):
-    l=D.lights.new('p','POINT'); l.energy=power*LK; l.color=srgb(col)[:3]; l.shadow_soft_size=r; return put(l,pos)
+    l=D.lights.new('p','POINT'); l.energy=power*globals()['LK']; l.color=srgb(col)[:3]; l.shadow_soft_size=r; return put(l,pos)

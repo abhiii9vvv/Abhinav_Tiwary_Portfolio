@@ -45,5 +45,6 @@ docs/superpowers/
 # Blender film: downloaded models and raw renders
 blender/m/
 blender/tex/
-blender/out/
+blender/full/
+blender/full-day/
 blender/__pycache__/

@@ -16,7 +16,7 @@ def setup(w,h,spp):
     for l in('AgX - Medium High Contrast','AgX - Punchy'):
         try: SC.view_settings.look=l; break
         except Exception: pass
-    SC.view_settings.exposure=.25
+    SC.view_settings.exposure=-.8 if DAY else .25
     cam=D.cameras.new('c'); cam.lens=38; cam.sensor_width=36; cam.shift_x=-.15; cam.dof.use_dof=True; cam.clip_end=600; o=D.objects.new('c',cam); COL.objects.link(o); SC.camera=o; return o
 def pose(cam,trail,can,p):
     a=min(int(p),5); f=p-a
