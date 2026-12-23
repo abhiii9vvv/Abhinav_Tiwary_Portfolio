@@ -87,7 +87,7 @@ function ProjectPlate({ plate, index }: { plate: Plate; index: number }) {
             <span className={`relative shrink-0 ${lead ? "h-16 w-16 lg:h-24 lg:w-24" : "h-12 w-12 lg:h-16 lg:w-16"}`}>
               <Image src={`/brand-icons/${plate.logo}`} alt="" fill sizes="96px" className="object-contain" />
             </span>
-            <h3 className={`poster uppercase ${lead ? "text-[clamp(2rem,13.5vw,3.75rem)] sm:text-7xl lg:text-9xl" : "text-[clamp(2rem,11vw,3rem)] lg:text-7xl"}`}>{p.name}</h3>
+            <h3 className={`poster uppercase ${lead ? "text-[clamp(2rem,13.5vw,3.75rem)] sm:text-7xl lg:text-9xl" : "text-[clamp(2rem,11vw,3rem)] lg:text-[clamp(2.75rem,4.7vw,4.5rem)]"}`}>{p.name}</h3>
           </div>
           <div className={lead ? "lg:pt-2" : "mt-4"}>
             <p className="max-w-lg text-pretty text-lg leading-snug">{p.summary}</p>
