@@ -19,7 +19,6 @@ type Stop = { a: [number, number]; b: [number, number]; line: string };
 // Viewport fractions for Tivi's centre. Edges only, so it rarely covers text.
 const STOPS: Record<string, Stop> = {
   top: { a: [0.88, 0.5], b: [0.9, 0.62], line: "Hi, I'm Tivi. Click me to ask about Abhinav." },
-  film: { a: [0.93, 0.86], b: [0.93, 0.86], line: "Use the numbers to change floor." },
   work: { a: [0.93, 0.32], b: [0.93, 0.7], line: "These sites are all live. Click one to open it." },
   stack: { a: [0.08, 0.64], b: [0.08, 0.8], line: "Hover a key to see what it is." },
   experience: { a: [0.93, 0.34], b: [0.93, 0.7], line: "His jobs and internships." },

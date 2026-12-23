@@ -23,9 +23,6 @@ export function Footer() {
             <a href={`mailto:${profile.email}`} rel="me" className="link-in hover:text-ink">
               Email
             </a>
-            <a href="/film/CREDITS.txt" className="link-in hover:text-ink">
-              3D model credits
-            </a>
           </p>
         </div>
         <nav aria-label="Footer" className="flex flex-wrap gap-x-5 gap-y-2">
