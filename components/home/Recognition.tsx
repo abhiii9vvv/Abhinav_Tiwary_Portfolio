@@ -54,12 +54,12 @@ export function Recognition() {
           <article data-reveal className="spot grid gap-8 bg-sunken p-6 sm:grid-cols-2 sm:p-10 lg:col-span-5">
             <div>
               <Tile brand="LeetCode" />
-              <p data-count="250" data-suffix="+" className="poster tabular mt-5 text-7xl">250+</p>
+              <p data-count="250" data-suffix="+" className="poster tabular mt-5 text-7xl lg:text-[clamp(2.25rem,3.7vw,4.5rem)]">250+</p>
               <p className="mt-3 leading-snug text-muted">LeetCode problems solved</p>
             </div>
             <div>
               <Tile brand="GitHub" />
-              <p data-count="1000" data-suffix="+" className="poster tabular mt-5 text-7xl">1,000+</p>
+              <p data-count="1000" data-suffix="+" className="poster tabular mt-5 text-7xl lg:text-[clamp(2.25rem,3.7vw,4.5rem)]">1,000+</p>
               <p className="mt-3 leading-snug text-muted">GitHub contributions</p>
             </div>
           </article>

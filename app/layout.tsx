@@ -29,6 +29,12 @@ const manrope = Manrope({
 const redound = localFont({
   src: "./fonts/redound-regular.ttf",
   variable: "--font-display",
+  // One weight, declared as a range so bolder fallback digits don't fake-bold the letters.
+  weight: "400 700",
+  // The file's digits and punctuation are blank glyphs, so use it for letters and
+  // spaces only. Everything else falls through to Manrope.
+  declarations: [{ prop: "unicode-range", value: "U+20, U+41-5A, U+61-7A" }],
+  adjustFontFallback: false,
   display: "swap",
 });
 
